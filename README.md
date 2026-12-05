@@ -1,42 +1,44 @@
+[Español](README.es.md)
+
 # CV AI Generator
 
-Generador de CVs con IA que personaliza tu currículum para cada oferta de trabajo. Guardás un perfil maestro, pegás la descripción del puesto y obtenés un CV en español o inglés con vista previa y descarga en PDF.
+AI CV generator that tailors your résumé to each job posting. You keep a master profile, paste the job description, and get a CV in Spanish or English with a preview and PDF download.
 
-Construido con **Angular 21**, autenticación en **Supabase** y **Gemini** (con fallback a OpenRouter) mediante Edge Function para generar y ajustar cada sección. Incluye edición manual, regeneración selectiva con instrucciones y layout optimizado para móvil y carta US Letter.
+Built with **Angular 21**, **Supabase** authentication, and **Gemini** (with OpenRouter as fallback) through an Edge Function that generates and adjusts each section. It includes manual editing, selective regeneration with instructions, and a layout optimized for mobile and US Letter paper.
 
-**Producción:** [cv-ai-generator-rho.vercel.app](https://cv-ai-generator-rho.vercel.app)
+**Production:** [cv-ai-generator-rho.vercel.app](https://cv-ai-generator-rho.vercel.app)
 
 ## Stack
 
 - Angular 21 (standalone, signals, reactive forms)
 - Supabase Auth
-- Gemini API con fallback a OpenRouter (Supabase Edge Function)
-- html2canvas + jsPDF (exportación PDF)
+- Gemini API with OpenRouter fallback (Supabase Edge Function)
+- html2canvas + jsPDF (PDF export)
 - Playwright (e2e)
 
-## Desarrollo
+## Development
 
 ```bash
 npm install
 npm start
 ```
 
-Abre [http://localhost:4200](http://localhost:4200).
+Open [http://localhost:4200](http://localhost:4200).
 
-Variables de entorno en `src/environments/environment.ts` (no versionado). Las claves de Gemini y OpenRouter se configuran únicamente como secrets de la Edge Function de Supabase; nunca se exponen en el frontend. Gemini se intenta primero y, si falla, se usa el modelo gratuito `openrouter/free` de OpenRouter (el endpoint de API es `https://openrouter.ai/api/v1/chat/completions`). Para configurarlas, agrega las claves en `.env` local (copia `.env.example`) y ejecuta `npm run secrets:ai`; basta con tener configurada al menos una clave. Luego publica la Edge Function actualizada con `npm run deploy:ai` (requiere sesión de Supabase CLI).
+Environment variables live in `src/environments/environment.ts` (not versioned). The Gemini and OpenRouter keys are configured only as Supabase Edge Function secrets and are never exposed in the frontend. Gemini is tried first; if it fails, the free `openrouter/free` model on OpenRouter is used (API endpoint: `https://openrouter.ai/api/v1/chat/completions`). To configure them, add the keys to a local `.env` (copy `.env.example`) and run `npm run secrets:ai`; at least one key is enough. Then publish the updated Edge Function with `npm run deploy:ai` (requires a Supabase CLI session).
 
-## MCP remoto (agentes de IA)
+## Remote MCP (AI agents)
 
-Cualquier usuario autenticado puede crear **su propia** clave MCP en la app:
+Any authenticated user can create **their own** MCP key in the app:
 
-1. Inicia sesión en el [dashboard](https://cv-ai-generator-rho.vercel.app/dashboard).
-2. Abre **Clave MCP** (`/dashboard/settings`) desde la tarjeta del inicio del dashboard.
-3. Pulsa **Generar clave MCP** (etiqueta opcional). La clave completa se muestra **una sola vez**; guárdala en tu gestor de secretos.
+1. Sign in to the [dashboard](https://cv-ai-generator-rho.vercel.app/dashboard).
+2. Open **MCP key** (`/dashboard/settings`) from the card on the dashboard home.
+3. Click **Generate MCP key** (label optional). The full key is shown **only once**; store it in your secrets manager.
 
 **Endpoint (Streamable HTTP):** `https://cv-ai-generator-rho.vercel.app/api/mcp`  
-**Autenticación:** cabecera `Authorization: Bearer <tu_clave_personal>` (prefijo típico `cvai_…`).
+**Authentication:** header `Authorization: Bearer <your_personal_key>` (typical prefix `cvai_…`).
 
-Ejemplo en Cursor / cliente MCP:
+Example for Cursor / an MCP client:
 
 ```json
 {
@@ -44,45 +46,45 @@ Ejemplo en Cursor / cliente MCP:
     "cv-ai-generator": {
       "url": "https://cv-ai-generator-rho.vercel.app/api/mcp",
       "headers": {
-        "Authorization": "Bearer TU_CLAVE_AQUI"
+        "Authorization": "Bearer YOUR_KEY_HERE"
       }
     }
   }
 }
 ```
 
-### Herramientas
+### Tools
 
-| Tool | Entrada principal | Salida |
-|------|-------------------|--------|
-| `generate_cv` | `ofertaTexto` (texto **completo** de la oferta), opcional `language` (`es` \| `en`), `empresaSlugOverride` | Respuesta inmediata `{ runId, status, requestedAt }`; la generación corre en segundo plano |
-| `list_recent_cvs` | opcional `limit` (1–25) | Lista de CVs recientes con enlaces firmados |
-| `get_base_profile` | — | Perfil maestro, experiencia y educación |
+| Tool | Main input | Output |
+|------|------------|--------|
+| `generate_cv` | `ofertaTexto` (**full** job posting text), optional `language` (`es` \| `en`), `empresaSlugOverride` | Immediate response `{ runId, status, requestedAt }`; generation runs in the background |
+| `list_recent_cvs` | optional `limit` (1–25) | List of recent CVs with signed links |
+| `get_base_profile` | none | Master profile, experience, and education |
 
-`generate_cv` es asíncrono: inicia un [Vercel Workflow](https://vercel.com/docs/workflows) (`mcp-server/workflows/generate-cv.ts`) cuyos pasos (perfil, empresa, sobre mí, habilidades, idioma, HTML, PDF, subida) se ejecutan cada uno con su propio presupuesto de duración. Para saber cuándo terminó, consulta `list_recent_cvs`: el CV listo aparece con `createdAt` posterior a `requestedAt` y trae su `downloadUrl`.
+`generate_cv` is asynchronous: it starts a [Vercel Workflow](https://vercel.com/docs/workflows) (`mcp-server/workflows/generate-cv.ts`) whose steps (profile, company, about me, skills, language, HTML, PDF, upload) each run with their own duration budget. To find out when it finished, call `list_recent_cvs`: the finished CV appears with a `createdAt` later than `requestedAt` and includes its `downloadUrl`.
 
-Las generaciones se serializan **una por usuario**; si la IA está saturada, el servidor reintenta con backoff.
+Generations are serialized **one per user**; if the AI service is overloaded, the server retries with backoff.
 
-El servidor MCP se compila con [Nitro](https://nitro.build) (`nitro.config.ts`, módulo `workflow/nitro`) a `.vercel/output` junto con la app Angular. En Vercel debe estar activado **Settings → Environment Variables → Enable access to System Environment Variables**; sin `VERCEL_DEPLOYMENT_ID` los workflows caen al Local World y fallan.
+The MCP server is built with [Nitro](https://nitro.build) (`nitro.config.ts`, `workflow/nitro` module) into `.vercel/output` alongside the Angular app. On Vercel, **Settings → Environment Variables → Enable access to System Environment Variables** must be on; without `VERCEL_DEPLOYMENT_ID` the workflows fall back to the Local World and fail.
 
-### Variables de entorno del servidor (Vercel)
+### Server environment variables (Vercel)
 
-| Variable | Uso |
+| Variable | Use |
 |----------|-----|
-| `SUPABASE_URL` | Proyecto Supabase |
-| `SUPABASE_ANON_KEY` | Invocar Edge Function `gemini-generate` |
-| `SUPABASE_SERVICE_ROLE_KEY` | Resolver claves MCP, leer perfil y subir PDFs como el usuario |
+| `SUPABASE_URL` | Supabase project |
+| `SUPABASE_ANON_KEY` | Invoke the `gemini-generate` Edge Function |
+| `SUPABASE_SERVICE_ROLE_KEY` | Resolve MCP keys, read the profile, and upload PDFs as the user |
 
-Pruebas locales: `npm run test:mcp` y `npm run test:mcp:endpoint` (sin clave debe responder **401**).
+Local tests: `npm run test:mcp` and `npm run test:mcp:endpoint` (without a key it must respond **401**).
 
 ## Scripts
 
-| Comando | Descripción |
+| Command | Description |
 |---------|-------------|
-| `npm start` | Servidor de desarrollo |
-| `npm run build` | Build de producción (Angular + Nitro → `.vercel/output`) |
-| `npm run typecheck` | Typecheck de la app y del servidor MCP |
-| `npm test` | Tests unitarios (Vitest) |
-| `npm run test:mcp` | Tests de auth MCP |
-| `npm run test:mcp:endpoint` | Smoke test HTTP del endpoint |
-| `npm run test:e2e:layout` | E2E de layout del CV (Playwright) |
+| `npm start` | Development server |
+| `npm run build` | Production build (Angular + Nitro → `.vercel/output`) |
+| `npm run typecheck` | Typecheck the app and the MCP server |
+| `npm test` | Unit tests (Vitest) |
+| `npm run test:mcp` | MCP auth tests |
+| `npm run test:mcp:endpoint` | HTTP smoke test of the endpoint |
+| `npm run test:e2e:layout` | CV layout E2E (Playwright) |
