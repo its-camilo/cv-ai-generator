@@ -44,7 +44,9 @@ Deno.serve(async (req: Request) => {
 
     if (geminiApiKey) {
       try {
-        const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.1-flash-lite';
+        // gemini-3.5-flash-lite: estable, disponible en el free tier de Google AI Studio
+        // y reemplazo recomendado de gemini-3.1-flash-lite (shutdown 7 mayo 2027).
+        const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.5-flash-lite';
         const geminiBody: Record<string, unknown> = {
           contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
           generationConfig: { temperature, maxOutputTokens },

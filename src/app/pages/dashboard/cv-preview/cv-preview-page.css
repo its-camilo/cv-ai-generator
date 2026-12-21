@@ -424,3 +424,100 @@
     transition: none;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  .cv-preview__back {
+    border-color: rgba(216, 182, 125, 0.28);
+    background: rgba(40, 32, 23, 0.55);
+  }
+
+  .cv-preview__back:hover {
+    background: rgba(56, 44, 31, 0.85);
+    border-color: rgba(216, 182, 125, 0.55);
+  }
+
+  .cv-preview__panel {
+    background: linear-gradient(
+      145deg,
+      rgba(40, 33, 24, 0.78) 0%,
+      rgba(24, 20, 15, 0.58) 100%
+    );
+    border-color: rgba(216, 182, 125, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .cv-preview__subblock {
+    border-top-color: rgba(216, 182, 125, 0.18);
+  }
+
+  .cv-preview__input,
+  .cv-preview__textarea {
+    border-color: rgba(216, 182, 125, 0.28);
+    background: rgba(22, 18, 13, 0.78);
+  }
+
+  .cv-preview__ai-btn {
+    border-color: rgba(216, 182, 125, 0.42);
+  }
+
+  .cv-preview__alert {
+    background: rgba(216, 182, 125, 0.14);
+  }
+
+  .cv-preview__alert--error {
+    background: rgba(240, 160, 142, 0.12);
+    color: #f0a08e;
+  }
+
+  .cv-preview__alert--warn {
+    background: rgba(216, 182, 125, 0.16);
+  }
+
+  .cv-preview__download {
+    border-color: rgba(216, 182, 125, 0.5);
+    background: var(--dash-accent, #d8b67d);
+    color: #1a140d;
+  }
+
+  .cv-preview__download:hover:not(:disabled) {
+    background: #c6a269;
+  }
+
+  .cv-preview__download--ghost {
+    background: transparent;
+    color: var(--dash-accent, #d8b67d);
+  }
+
+  .cv-preview__download--ghost:hover:not(:disabled) {
+    background: rgba(216, 182, 125, 0.14);
+  }
+
+  .cv-preview__share-input {
+    border-color: rgba(216, 182, 125, 0.3);
+    background: rgba(22, 18, 13, 0.78);
+  }
+
+  .cv-preview__share-btn {
+    border-color: rgba(216, 182, 125, 0.4);
+  }
+}
+
+@media (prefers-color-scheme: dark) and (max-width: 1099px) {
+  .cv-preview__paper {
+    filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.45));
+  }
+
+  .cv-preview__panel {
+    background: linear-gradient(
+      145deg,
+      rgba(38, 31, 23, 0.64) 0%,
+      rgba(24, 20, 15, 0.46) 100%
+    );
+  }
+}
+
+@media (prefers-color-scheme: dark) and (min-width: 1100px) {
+  .cv-preview__footer {
+    background: linear-gradient(180deg, transparent 0%, rgba(20, 17, 13, 0.92) 35%);
+  }
+}

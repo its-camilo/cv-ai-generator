@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # Valores dummy para generar environment.ts (no se llama a Supabase en los tests).
+      SUPABASE_URL: https://ci.supabase.co
+      SUPABASE_ANON_KEY: ci-anon-key
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generar environment.ts
+        run: node scripts/write-env.mjs
+
+      - name: Tests unitarios
+        run: npm test -- --watch=false
+
+      - name: Tests de layout (Vitest)
+        run: npm run test:layout
+
+      - name: Build de producción
+        run: npm run build
+
+      - name: Instalar Chromium para Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests E2E de layout y modo oscuro
+        run: npm run test:e2e
+
+  deploy-ai:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: pijeknfihtnyaqwwxqrm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Configurar modelo gratuito y desplegar Edge Function
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        run: |
+          supabase secrets set GEMINI_MODEL=gemini-3.5-flash-lite --project-ref "$SUPABASE_PROJECT_REF"
+          supabase functions deploy gemini-generate --project-ref "$SUPABASE_PROJECT_REF"

@@ -122,6 +122,9 @@ export class Grainient implements OnDestroy {
   readonly color1 = input('#c4a574');
   readonly color2 = input('#5c2430');
   readonly color3 = input('#0c0b0a');
+  readonly darkColor1 = input('#3d2e1b');
+  readonly darkColor2 = input('#2a2116');
+  readonly darkColor3 = input('#0e0c0a');
   readonly timeSpeed = input(0.18);
   readonly grainAmount = input(0.14);
 
@@ -156,6 +159,10 @@ export class Grainient implements OnDestroy {
     canvas.style.display = 'block';
     container.appendChild(canvas);
 
+    const darkQuery =
+      typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    const colorFor = (light: string, dark: string) => (darkQuery?.matches ? dark : light);
+
     const geometry = new Triangle(gl);
     const program = new Program(gl, {
       vertex,
@@ -181,14 +188,32 @@ export class Grainient implements OnDestroy {
         uSaturation: { value: 0.92 },
         uCenterOffset: { value: new Float32Array([0.05, -0.08]) },
         uZoom: { value: 0.85 },
-        uColor1: { value: new Float32Array(hexToRgb(this.color1())) },
-        uColor2: { value: new Float32Array(hexToRgb(this.color2())) },
-        uColor3: { value: new Float32Array(hexToRgb(this.color3())) },
+        uColor1: {
+          value: new Float32Array(hexToRgb(colorFor(this.color1(), this.darkColor1()))),
+        },
+        uColor2: {
+          value: new Float32Array(hexToRgb(colorFor(this.color2(), this.darkColor2()))),
+        },
+        uColor3: {
+          value: new Float32Array(hexToRgb(colorFor(this.color3(), this.darkColor3()))),
+        },
       },
     });
 
     const mesh = new Mesh(gl, { geometry, program });
     ctxMap.set(container, { renderer, program, mesh });
+
+    const setUniformColor = (name: string, hex: string) => {
+      const uniform = program.uniforms[name] as { value: Float32Array };
+      uniform.value = new Float32Array(hexToRgb(hex));
+    };
+    const onColorSchemeChange = () => {
+      setUniformColor('uColor1', colorFor(this.color1(), this.darkColor1()));
+      setUniformColor('uColor2', colorFor(this.color2(), this.darkColor2()));
+      setUniformColor('uColor3', colorFor(this.color3(), this.darkColor3()));
+      renderer.render({ scene: mesh });
+    };
+    darkQuery?.addEventListener('change', onColorSchemeChange);
 
     const setSize = () => {
       const rect = container.getBoundingClientRect();
@@ -246,6 +271,7 @@ export class Grainient implements OnDestroy {
       tryStop();
       ro.disconnect();
       io.disconnect();
+      darkQuery?.removeEventListener('change', onColorSchemeChange);
       document.removeEventListener('visibilitychange', onVisibility);
       ctxMap.delete(container);
       try {

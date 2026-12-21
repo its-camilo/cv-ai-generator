@@ -12,6 +12,9 @@
   --cv-text: #1a1a1a;
   --cv-muted: #666666;
 
+  /* El CV es papel: siempre claro, también en modo oscuro y con Adaptive Dark Mode (Safari 27.3+). */
+  color-scheme: light only;
+
   width: 100%;
   max-width: 8.5in;
   height: 11in;

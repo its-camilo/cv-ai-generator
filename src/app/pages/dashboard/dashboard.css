@@ -219,3 +219,67 @@
     transition: none;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  .dashboard {
+    --dash-bg: #14110d;
+    --dash-text: #f2eadc;
+    --dash-muted: #b7a88f;
+    --dash-accent: #d8b67d;
+  }
+
+  .dashboard__vignette {
+    background:
+      radial-gradient(ellipse 90% 75% at 25% 20%, rgba(255, 236, 200, 0.06) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 60% at 85% 80%, rgba(196, 165, 116, 0.08) 0%, transparent 70%),
+      linear-gradient(180deg, rgba(20, 17, 13, 0.2) 0%, rgba(10, 8, 6, 0.25) 100%);
+  }
+
+  .dashboard__topbar {
+    background: linear-gradient(
+      135deg,
+      rgba(36, 29, 21, 0.82) 0%,
+      rgba(28, 23, 17, 0.7) 50%,
+      rgba(20, 17, 13, 0.62) 100%
+    );
+    border-bottom-color: rgba(216, 182, 125, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  .dashboard__logout {
+    border-color: rgba(216, 182, 125, 0.3);
+    background: rgba(40, 32, 23, 0.6);
+  }
+
+  .dashboard__logout:hover {
+    background: rgba(56, 44, 31, 0.85);
+    border-color: rgba(216, 182, 125, 0.55);
+  }
+
+  .dashboard__topbar-mark {
+    box-shadow: 0 0 10px rgba(216, 182, 125, 0.5);
+  }
+}
+
+@media (prefers-color-scheme: dark) and (max-width: 1099px) {
+  .dashboard__vignette {
+    background:
+      radial-gradient(ellipse 130% 85% at 50% -8%, rgba(255, 236, 200, 0.07) 0%, transparent 58%),
+      radial-gradient(ellipse 95% 75% at 88% 92%, rgba(196, 165, 116, 0.08) 0%, transparent 62%),
+      radial-gradient(ellipse 75% 55% at 8% 55%, rgba(138, 107, 58, 0.12) 0%, transparent 58%),
+      linear-gradient(180deg, rgba(20, 17, 13, 0.2) 0%, rgba(10, 8, 6, 0.22) 100%);
+  }
+
+  .dashboard__topbar {
+    background: linear-gradient(
+      180deg,
+      rgba(32, 26, 18, 0.85) 0%,
+      rgba(24, 20, 14, 0.7) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 6px 20px rgba(0, 0, 0, 0.3);
+  }
+}

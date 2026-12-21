@@ -449,3 +449,108 @@
     transition: none;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  .profile-form {
+    --pf-text: #f2eadc;
+    --pf-muted: #b7a88f;
+    --pf-accent: #d8b67d;
+    --pf-accent-soft: rgba(216, 182, 125, 0.14);
+    --pf-border: rgba(216, 182, 125, 0.26);
+    --pf-glass: rgba(38, 31, 23, 0.72);
+    --pf-error: #f0a08e;
+  }
+
+  .profile-form__section {
+    background: linear-gradient(
+      145deg,
+      var(--pf-glass) 0%,
+      rgba(24, 20, 15, 0.55) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 10px 32px rgba(0, 0, 0, 0.32);
+  }
+
+  .profile-form__input,
+  .profile-form__textarea {
+    background: rgba(22, 18, 13, 0.78);
+  }
+
+  .profile-form__input::placeholder,
+  .profile-form__textarea::placeholder {
+    color: rgba(183, 168, 143, 0.55);
+  }
+
+  .profile-form__input:hover,
+  .profile-form__textarea:hover {
+    border-color: rgba(216, 182, 125, 0.45);
+  }
+
+  .profile-form__input:focus-visible,
+  .profile-form__textarea:focus-visible {
+    background: rgba(36, 29, 21, 0.95);
+    box-shadow: 0 0 0 3px rgba(216, 182, 125, 0.22);
+  }
+
+  .profile-form__save--saved {
+    color: #8fd3a3;
+  }
+
+  .profile-form__add {
+    border-color: rgba(216, 182, 125, 0.42);
+  }
+
+  .profile-form__empty {
+    background: rgba(30, 25, 19, 0.6);
+  }
+
+  .profile-form__card {
+    background: rgba(30, 24, 18, 0.62);
+    border-color: rgba(216, 182, 125, 0.18);
+  }
+
+  .profile-form__card--draggable.cdk-drag-preview {
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .profile-form__card--draggable.cdk-drag-placeholder {
+    border-color: rgba(216, 182, 125, 0.3);
+    background: rgba(216, 182, 125, 0.08);
+  }
+
+  .profile-form__drag-handle {
+    border-color: rgba(216, 182, 125, 0.3);
+    background: rgba(36, 29, 21, 0.75);
+  }
+
+  .profile-form__drag-handle:hover {
+    border-color: rgba(216, 182, 125, 0.5);
+    background: rgba(48, 38, 26, 0.95);
+  }
+
+  .profile-form__remove:hover {
+    background: rgba(240, 160, 142, 0.12);
+  }
+
+  .profile-form__error {
+    border-color: rgba(240, 160, 142, 0.4);
+    background: rgba(240, 160, 142, 0.1);
+    color: #f0a08e;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (max-width: 1099px) {
+  .profile-form__section {
+    background: linear-gradient(
+      145deg,
+      rgba(38, 31, 23, 0.64) 0%,
+      rgba(24, 20, 15, 0.46) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+}

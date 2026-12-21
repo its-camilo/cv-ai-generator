@@ -501,3 +501,97 @@
     width: min(100%, 34rem);
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  .login {
+    --dash-bg: #14110d;
+    --dash-text: #f2eadc;
+    --dash-muted: #b7a88f;
+    --dash-accent: #d8b67d;
+    --champagne: #a98b58;
+    --champagne-light: #3a2f20;
+  }
+
+  .login__vignette {
+    background:
+      radial-gradient(ellipse 90% 75% at 25% 20%, rgba(255, 236, 200, 0.06) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 60% at 85% 80%, rgba(196, 165, 116, 0.08) 0%, transparent 70%),
+      linear-gradient(180deg, rgba(20, 17, 13, 0.2) 0%, rgba(10, 8, 6, 0.25) 100%);
+  }
+
+  .login__frame {
+    border-color: rgba(216, 182, 125, 0.22);
+  }
+
+  .login__button {
+    border-color: rgba(216, 182, 125, 0.32);
+    background: rgba(40, 32, 23, 0.55);
+  }
+
+  .login__button:hover:not(:disabled) {
+    background: rgba(56, 44, 31, 0.85);
+    border-color: rgba(216, 182, 125, 0.55);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .login__footnote {
+    color: rgba(183, 168, 143, 0.7);
+  }
+
+  .login__step-number {
+    color: rgba(216, 182, 125, 0.4);
+  }
+
+  .login__quote {
+    border-top-color: rgba(216, 182, 125, 0.22);
+  }
+
+  .login__separator::before,
+  .login__separator::after {
+    background: rgba(216, 182, 125, 0.28);
+  }
+
+  .login__input {
+    border-color: rgba(216, 182, 125, 0.3);
+    background: rgba(26, 21, 15, 0.7);
+  }
+
+  .login__input:hover {
+    border-color: rgba(216, 182, 125, 0.55);
+  }
+
+  .login__input:focus-visible {
+    background: rgba(36, 29, 21, 0.95);
+  }
+
+  .login__input[aria-invalid='true'] {
+    border-color: #e08a76;
+  }
+
+  .login__button--solid {
+    background: var(--dash-accent);
+    border-color: var(--dash-accent);
+    color: #1a140d;
+  }
+
+  .login__button--solid:hover:not(:disabled) {
+    background: #c6a269;
+    border-color: #c6a269;
+  }
+
+  .login__message--error {
+    color: #f0a08e;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (min-width: 768px) {
+  .login__divider {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(216, 182, 125, 0.24) 20%,
+      rgba(216, 182, 125, 0.24) 80%,
+      transparent 100%
+    );
+  }
+}
