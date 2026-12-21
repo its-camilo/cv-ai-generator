@@ -30,6 +30,12 @@ jobs:
       - name: Tests de layout (Vitest)
         run: npm run test:layout
 
+      - name: Tests MCP
+        run: npm run test:mcp
+
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Build de producción
         run: npm run build
 
