@@ -6,7 +6,8 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Playwright 1.60 aún no soporta el runner ubuntu-26.04 (ubuntu-latest).
+    runs-on: ubuntu-24.04
     env:
       # Valores dummy para generar environment.ts (no se llama a Supabase en los tests).
       SUPABASE_URL: https://ci.supabase.co
