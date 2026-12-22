@@ -340,11 +340,11 @@
 @media (prefers-color-scheme: dark) {
   .generate-cv-page__back {
     border-color: rgba(216, 182, 125, 0.28);
-    background: rgba(40, 32, 23, 0.55);
+    background: rgba(44, 49, 60, 0.55);
   }
 
   .generate-cv-page__back:hover {
-    background: rgba(56, 44, 31, 0.85);
+    background: rgba(58, 64, 78, 0.85);
     border-color: rgba(216, 182, 125, 0.55);
   }
 
@@ -366,7 +366,7 @@
   }
 
   .generate-cv-page__textarea::placeholder {
-    color: rgba(183, 168, 143, 0.55);
+    color: rgba(166, 173, 185, 0.55);
   }
 
   .generate-cv-page__textarea:hover {
@@ -374,13 +374,13 @@
   }
 
   .generate-cv-page__textarea:focus-visible {
-    background: rgba(36, 29, 21, 0.95);
+    background: rgba(40, 44, 54, 0.95);
     box-shadow: 0 0 0 3px rgba(216, 182, 125, 0.22);
   }
 
   .generate-cv-page__lang-option {
     border-color: rgba(216, 182, 125, 0.3);
-    background: rgba(40, 32, 23, 0.6);
+    background: rgba(44, 49, 60, 0.6);
   }
 
   .generate-cv-page__lang-option:has(.generate-cv-page__lang-input:checked) {
@@ -440,11 +440,11 @@
   }
 
   .generate-cv-page__select:focus-visible {
-    background: rgba(36, 29, 21, 0.95);
+    background: rgba(40, 44, 54, 0.95);
     box-shadow: 0 0 0 3px rgba(216, 182, 125, 0.22);
   }
 
   .generate-cv-page__hint {
-    color: var(--dash-muted, #b7a88f);
+    color: var(--dash-muted, #a6adb9);
   }
 }

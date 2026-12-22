@@ -452,8 +452,8 @@
 
 @media (prefers-color-scheme: dark) {
   .profile-form {
-    --pf-text: #f2eadc;
-    --pf-muted: #b7a88f;
+    --pf-text: #ebe7df;
+    --pf-muted: #a6adb9;
     --pf-accent: #d8b67d;
     --pf-accent-soft: rgba(216, 182, 125, 0.14);
     --pf-border: rgba(216, 182, 125, 0.26);
@@ -479,7 +479,7 @@
 
   .profile-form__input::placeholder,
   .profile-form__textarea::placeholder {
-    color: rgba(183, 168, 143, 0.55);
+    color: rgba(166, 173, 185, 0.55);
   }
 
   .profile-form__input:hover,
@@ -489,7 +489,7 @@
 
   .profile-form__input:focus-visible,
   .profile-form__textarea:focus-visible {
-    background: rgba(36, 29, 21, 0.95);
+    background: rgba(40, 44, 54, 0.95);
     box-shadow: 0 0 0 3px rgba(216, 182, 125, 0.22);
   }
 
@@ -523,7 +523,7 @@
 
   .profile-form__drag-handle {
     border-color: rgba(216, 182, 125, 0.3);
-    background: rgba(36, 29, 21, 0.75);
+    background: rgba(40, 44, 54, 0.75);
   }
 
   .profile-form__drag-handle:hover {

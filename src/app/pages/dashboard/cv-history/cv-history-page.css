@@ -192,11 +192,11 @@
 @media (prefers-color-scheme: dark) {
   .cv-history__back {
     border-color: rgba(216, 182, 125, 0.28);
-    background: rgba(40, 32, 23, 0.55);
+    background: rgba(44, 49, 60, 0.55);
   }
 
   .cv-history__back:hover {
-    background: rgba(56, 44, 31, 0.85);
+    background: rgba(58, 64, 78, 0.85);
     border-color: rgba(216, 182, 125, 0.55);
   }
 
@@ -219,7 +219,7 @@
 
   .cv-history__btn {
     border-color: rgba(216, 182, 125, 0.35);
-    color: var(--dash-text, #f2eadc);
+    color: var(--dash-text, #ebe7df);
   }
 
   .cv-history__btn--primary {

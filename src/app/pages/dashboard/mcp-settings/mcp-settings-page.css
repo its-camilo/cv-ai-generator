@@ -174,11 +174,11 @@
   .mcp-settings__eyebrow,
   .mcp-settings__meta,
   .mcp-settings__prefix {
-    color: var(--dash-muted, #b7a88f);
+    color: var(--dash-muted, #a6adb9);
   }
 
   .mcp-settings__lead {
-    color: var(--dash-text, #f2eadc);
+    color: var(--dash-text, #ebe7df);
   }
 
   .mcp-settings__panel {
@@ -202,13 +202,13 @@
   .mcp-settings__input {
     border-color: rgba(216, 182, 125, 0.3);
     background: rgba(22, 18, 13, 0.78);
-    color: var(--dash-text, #f2eadc);
+    color: var(--dash-text, #ebe7df);
   }
 
   .mcp-settings__btn {
     border-color: rgba(216, 182, 125, 0.35);
-    background: rgba(40, 32, 23, 0.7);
-    color: var(--dash-text, #f2eadc);
+    background: rgba(44, 49, 60, 0.7);
+    color: var(--dash-text, #ebe7df);
   }
 
   .mcp-settings__btn--primary {

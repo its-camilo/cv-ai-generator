@@ -122,9 +122,9 @@ export class Grainient implements OnDestroy {
   readonly color1 = input('#c4a574');
   readonly color2 = input('#5c2430');
   readonly color3 = input('#0c0b0a');
-  readonly darkColor1 = input('#3d2e1b');
-  readonly darkColor2 = input('#2a2116');
-  readonly darkColor3 = input('#0e0c0a');
+  readonly darkColor1 = input('#2c3442');
+  readonly darkColor2 = input('#202632');
+  readonly darkColor3 = input('#12151b');
   readonly timeSpeed = input(0.18);
   readonly grainAmount = input(0.14);
 

@@ -26,13 +26,13 @@ test.describe('Modo oscuro adaptativo (Safari 27.3 / prefers-color-scheme)', () 
     });
 
     expect(theme.rootColorScheme).toContain('dark');
-    expect(theme.bodyBackground).toBe('rgb(20, 17, 13)');
-    expect(theme.bodyColor).toBe('rgb(242, 234, 220)');
+    expect(theme.bodyBackground).toBe('rgb(26, 29, 36)');
+    expect(theme.bodyColor).toBe('rgb(235, 231, 223)');
     expect(theme.cvBackground).toBe('rgb(255, 255, 255)');
     expect(theme.cvColorScheme).toBe('light only');
-    expect(theme.backColor).toBe('rgb(242, 234, 220)');
-    expect(theme.headingColor).toBe('rgb(242, 234, 220)');
-    expect(theme.inputColor).toBe('rgb(242, 234, 220)');
+    expect(theme.backColor).toBe('rgb(235, 231, 223)');
+    expect(theme.headingColor).toBe('rgb(235, 231, 223)');
+    expect(theme.inputColor).toBe('rgb(235, 231, 223)');
   });
 
   test('en claro conserva la paleta original y el CV sigue claro', async ({ page }) => {

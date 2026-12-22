@@ -18,13 +18,13 @@
 /* Modo oscuro nativo (Safari 27.3+ Adaptive Dark Mode respeta estas declaraciones). */
 @media (prefers-color-scheme: dark) {
   :root {
-    --dash-bg: #14110d;
-    --dash-text: #f2eadc;
-    --dash-muted: #b7a88f;
+    --dash-bg: #1a1d24;
+    --dash-text: #ebe7df;
+    --dash-muted: #a6adb9;
     --dash-accent: #d8b67d;
     --dash-border: rgba(216, 182, 125, 0.32);
     --champagne: #8a6e45;
-    --champagne-light: #3a2f20;
+    --champagne-light: #2c3140;
   }
 }
 
