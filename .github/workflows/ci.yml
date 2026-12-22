@@ -60,8 +60,8 @@ jobs:
         with:
           version: latest
 
-      - name: Configurar modelo gratuito y desplegar Edge Function
+      - name: Configurar modelos gratuitos y desplegar Edge Function
         if: env.SUPABASE_ACCESS_TOKEN != ''
         run: |
-          supabase secrets set GEMINI_MODEL=gemini-3.5-flash-lite --project-ref "$SUPABASE_PROJECT_REF"
+          supabase secrets set GEMINI_MODEL=gemini-helium GEMINI_DECISION_MODEL=gemini-decision-2 --project-ref "$SUPABASE_PROJECT_REF"
           supabase functions deploy gemini-generate --project-ref "$SUPABASE_PROJECT_REF"

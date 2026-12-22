@@ -19,7 +19,7 @@ const env = {
   production: true,
   supabaseUrl: SUPABASE_URL,
   supabaseKey: SUPABASE_ANON_KEY,
-  geminiModel: process.env.GEMINI_MODEL ?? 'gemini-3.5-flash-lite',
+  geminiModel: process.env.GEMINI_MODEL ?? 'gemini-helium',
   geminiTimeout: Number(process.env.GEMINI_TIMEOUT ?? 600_000),
   geminiMaxOutputTokens: Number(process.env.GEMINI_MAX_OUTPUT_TOKENS ?? 16_384),
   geminiTemperature: Number(process.env.GEMINI_TEMPERATURE ?? 0.2),

@@ -25,7 +25,7 @@ npm start
 
 Open [http://localhost:4200](http://localhost:4200).
 
-Environment variables live in `src/environments/environment.ts` (not versioned). The Gemini and OpenRouter keys are configured only as Supabase Edge Function secrets and are never exposed in the frontend. The default model is `gemini-3.5-flash-lite` (stable and free on the Google AI Studio free tier; the recommended replacement for `gemini-3.1-flash-lite`). Gemini is tried first; if it fails, the free `openrouter/free` model on OpenRouter is used (API endpoint: `https://openrouter.ai/api/v1/chat/completions`). To configure the keys, add them to a local `.env` (copy `.env.example`) and run `npm run secrets:ai`; at least one key is enough. Then publish the updated Edge Function with `npm run deploy:ai` (requires a Supabase CLI session).
+Environment variables live in `src/environments/environment.ts` (not versioned). The Gemini and OpenRouter keys are configured only as Supabase Edge Function secrets and are never exposed in the frontend. Generation tries free Gemini models in this order: `gemini-helium` (Gemini 4), `gemini-4-hydrogen` (Gemini 4), `gemini-3.5-flash-lite`; if all fail it uses the free `openrouter/free` model on OpenRouter (API endpoint: `https://openrouter.ai/api/v1/chat/completions`). The default model chain is `gemini-helium,gemini-4-hydrogen,gemini-3.5-flash-lite`, and the dashboard lets each user pick the model (`auto`, Helium, Hydrogen or Flash-Lite). The app also uses **Gemini Decision 2** (`gemini-decision-2`, free tier, 0 output tokens) through the Decisions API to detect the draft language before localizing. To configure the keys, add them to a local `.env` (copy `.env.example`) and run `npm run secrets:ai`; at least one key is enough. Then publish the updated Edge Function with `npm run deploy:ai` (requires a Supabase CLI session).
 
 ## Remote MCP (AI agents)
 
@@ -75,7 +75,7 @@ The MCP server is built with [Nitro](https://nitro.build) (`nitro.config.ts`, `w
 | `SUPABASE_ANON_KEY` | Invoke the `gemini-generate` Edge Function |
 | `SUPABASE_SERVICE_ROLE_KEY` | Resolve MCP keys, read the profile, and upload PDFs as the user |
 
-To use another free model, set `GEMINI_MODEL` (for example `gemini-4-hydrogen` or `gemini-helium`, the Gemini 4 models available on the free tier) before running `npm run secrets:ai` and `npm run deploy:ai`.
+To use another free Gemini model, set `GEMINI_MODEL` (for example `gemini-helium,gemini-4-hydrogen,gemini-3.5-flash-lite`) before running `npm run secrets:ai` and `npm run deploy:ai`; `GEMINI_DECISION_MODEL` defaults to `gemini-decision-2`.
 
 Local tests: `npm run test:mcp` and `npm run test:mcp:endpoint` (without a key it must respond **401**).
 

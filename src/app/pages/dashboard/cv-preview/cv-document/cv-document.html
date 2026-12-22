@@ -1,6 +1,7 @@
 @let d = draft();
 <article
   class="cv-doc"
+  [class.cv-doc--export-dark]="d.darkMode"
   [id]="printRootId()"
   [style]="pageTuneVars()"
   [attr.aria-label]="'Vista previa del CV de ' + formatFullName(d)"
@@ -50,7 +51,7 @@
           <p class="cv-doc__sobre">{{ d.sobreMi }}</p>
         </section>
 
-        @if (d.experiencias.length > 0) {
+        @if (!sectionHidden('experiencias') && d.experiencias.length > 0) {
           <section class="cv-doc__section">
             <h2 class="cv-doc__section-title">{{ d.sectionLabels.experiencia }}</h2>
             @for (exp of d.experiencias; track $index) {
@@ -72,7 +73,7 @@
           </section>
         }
 
-        @if (d.educaciones.length > 0) {
+        @if (!sectionHidden('educaciones') && d.educaciones.length > 0) {
           <section class="cv-doc__section">
             <h2 class="cv-doc__section-title">{{ d.sectionLabels.educacion }}</h2>
             @for (edu of d.educaciones; track $index) {
@@ -97,7 +98,7 @@
           </section>
         }
 
-        @if (d.habilidadesLineas.length > 0) {
+        @if (!sectionHidden('habilidades') && d.habilidadesLineas.length > 0) {
           <section class="cv-doc__section cv-doc__section--skills">
             <h2 class="cv-doc__section-title">{{ d.sectionLabels.habilidades }}</h2>
             @for (linea of d.habilidadesLineas; track $index) {

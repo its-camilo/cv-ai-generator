@@ -94,6 +94,14 @@ function tuneChanged(before: CvPageTune, after: CvPageTune): boolean {
   );
 }
 
+/** Indica si una sección está oculta en la vista previa/PDF. */
+export function isCvSectionHidden(
+  draft: Pick<GeneratedCvDraft, 'hiddenSections'>,
+  section: 'experiencias' | 'educaciones' | 'habilidades',
+): boolean {
+  return draft.hiddenSections?.includes(section) ?? false;
+}
+
 /** Estima la altura del contenido en pulgadas para un borrador y tune dados. */
 export function estimateDraftHeightIn(draft: GeneratedCvDraft, tune: CvPageTune): number {
   const bodyPt = scaledPt(CV_LAYOUT.typography.bodyPt, tune.fontScale);
@@ -123,7 +131,7 @@ export function estimateDraftHeightIn(draft: GeneratedCvDraft, tune: CvPageTune)
   heightIn += sectionGapIn + titleLineIn(CV_LAYOUT.typography.sectionTitlePt);
   heightIn += countTextLines(draft.sobreMi, CV_LAYOUT.sobreMi.charsPerLine) * bodyLineIn;
 
-  if (draft.experiencias.length > 0) {
+  if (!isCvSectionHidden(draft, 'experiencias') && draft.experiencias.length > 0) {
     heightIn += sectionGapIn + titleLineIn(CV_LAYOUT.typography.sectionTitlePt);
     for (const exp of draft.experiencias) {
       heightIn += titleLineIn(CV_LAYOUT.typography.bodyPt);
@@ -133,7 +141,7 @@ export function estimateDraftHeightIn(draft: GeneratedCvDraft, tune: CvPageTune)
     }
   }
 
-  if (draft.educaciones.length > 0) {
+  if (!isCvSectionHidden(draft, 'educaciones') && draft.educaciones.length > 0) {
     heightIn += sectionGapIn + titleLineIn(CV_LAYOUT.typography.sectionTitlePt);
     for (const edu of draft.educaciones) {
       heightIn += titleLineIn(CV_LAYOUT.typography.bodyPt);
@@ -147,7 +155,7 @@ export function estimateDraftHeightIn(draft: GeneratedCvDraft, tune: CvPageTune)
     }
   }
 
-  if (draft.habilidadesLineas.length > 0) {
+  if (!isCvSectionHidden(draft, 'habilidades') && draft.habilidadesLineas.length > 0) {
     heightIn += sectionGapIn + titleLineIn(CV_LAYOUT.typography.sectionTitlePt);
     heightIn += draft.habilidadesLineas.filter(Boolean).length * bodyLineIn;
   }

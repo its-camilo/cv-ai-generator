@@ -94,73 +94,122 @@
 
         <section class="cv-preview__panel">
           <h3 class="cv-preview__panel-title">{{ editorLabels.experiencia }}</h3>
-          @for (exp of d.experiencias; track $index; let i = $index) {
-            <div class="cv-preview__subblock">
-              <label class="cv-preview__label" [for]="'exp-l-' + i">{{ editorLabels.expLugar }}</label>
-              <input [id]="'exp-l-' + i" class="cv-preview__input" type="text" [value]="exp.lugar"
-                (input)="updateExperiencia(i, 'lugar', $any($event.target).value)" />
-              <label class="cv-preview__label" [for]="'exp-c-' + i">{{ editorLabels.expCargo }}</label>
-              <input [id]="'exp-c-' + i" class="cv-preview__input" type="text" [value]="exp.cargo"
-                (input)="updateExperiencia(i, 'cargo', $any($event.target).value)" />
-              <label class="cv-preview__label" [for]="'exp-f-' + i">{{ editorLabels.expFechas }}</label>
-              <div class="cv-preview__row">
-                <input [id]="'exp-f-' + i" class="cv-preview__input" type="text" [placeholder]="editorLabels.expInicio" [value]="exp.fechaInicio"
-                  (input)="updateExperiencia(i, 'fechaInicio', $any($event.target).value)" />
-                <input class="cv-preview__input" type="text" [placeholder]="editorLabels.expFin" [value]="exp.fechaFin"
-                  (input)="updateExperiencia(i, 'fechaFin', $any($event.target).value)" />
-              </div>
-              <label class="cv-preview__label" [for]="'exp-d-' + i">{{ editorLabels.expDescripcion }}</label>
-              <textarea [id]="'exp-d-' + i" class="cv-preview__textarea" rows="3" [value]="exp.descripcion"
-                (input)="updateExperiencia(i, 'descripcion', $any($event.target).value)"></textarea>
+          <label class="cv-preview__visibility" for="show-exp">
+            <input id="show-exp" type="checkbox" class="cv-preview__checkbox"
+              [checked]="!sectionHidden('experiencias')"
+              (change)="toggleSection('experiencias', $any($event.target).checked)" />
+            <span>{{ editorLabels.toggleExperiencias }}</span>
+          </label>
+          @if (!sectionHidden('experiencias')) {
+            <p class="cv-preview__hint">{{ editorLabels.reorderHint }}</p>
+            <div class="cv-preview__sortable" cdkDropList (cdkDropListDropped)="dropExperiencia($event)">
+              @for (exp of d.experiencias; track $index; let i = $index) {
+                <div class="cv-preview__subblock cv-preview__subblock--draggable" cdkDrag>
+                  <button type="button" class="cv-preview__drag-handle" cdkDragHandle
+                    [attr.aria-label]="editorLabels.dragHandle + ' ' + (i + 1)">
+                    <span aria-hidden="true">⠿</span>
+                  </button>
+                  <label class="cv-preview__label" [for]="'exp-l-' + i">{{ editorLabels.expLugar }}</label>
+                  <input [id]="'exp-l-' + i" class="cv-preview__input" type="text" [value]="exp.lugar"
+                    (input)="updateExperiencia(i, 'lugar', $any($event.target).value)" />
+                  <label class="cv-preview__label" [for]="'exp-c-' + i">{{ editorLabels.expCargo }}</label>
+                  <input [id]="'exp-c-' + i" class="cv-preview__input" type="text" [value]="exp.cargo"
+                    (input)="updateExperiencia(i, 'cargo', $any($event.target).value)" />
+                  <label class="cv-preview__label" [for]="'exp-f-' + i">{{ editorLabels.expFechas }}</label>
+                  <div class="cv-preview__row">
+                    <input [id]="'exp-f-' + i" class="cv-preview__input" type="text" [placeholder]="editorLabels.expInicio" [value]="exp.fechaInicio"
+                      (input)="updateExperiencia(i, 'fechaInicio', $any($event.target).value)" />
+                    <input class="cv-preview__input" type="text" [placeholder]="editorLabels.expFin" [value]="exp.fechaFin"
+                      (input)="updateExperiencia(i, 'fechaFin', $any($event.target).value)" />
+                  </div>
+                  <label class="cv-preview__label" [for]="'exp-d-' + i">{{ editorLabels.expDescripcion }}</label>
+                  <textarea [id]="'exp-d-' + i" class="cv-preview__textarea" rows="3" [value]="exp.descripcion"
+                    (input)="updateExperiencia(i, 'descripcion', $any($event.target).value)"></textarea>
+                </div>
+              }
             </div>
           }
         </section>
 
         <section class="cv-preview__panel">
           <h3 class="cv-preview__panel-title">{{ editorLabels.educacion }}</h3>
-          @for (edu of d.educaciones; track $index; let i = $index) {
-            <div class="cv-preview__subblock">
-              <label class="cv-preview__label" [for]="'edu-l-' + i">{{ editorLabels.eduInstitucion }}</label>
-              <input [id]="'edu-l-' + i" class="cv-preview__input" type="text" [value]="edu.lugar"
-                (input)="updateEducacion(i, 'lugar', $any($event.target).value)" />
-              <label class="cv-preview__label" [for]="'edu-t-' + i">{{ editorLabels.eduTitulo }}</label>
-              <input [id]="'edu-t-' + i" class="cv-preview__input" type="text" [value]="edu.titulo"
-                (input)="updateEducacion(i, 'titulo', $any($event.target).value)" />
-              <label class="cv-preview__label" [for]="'edu-f-' + i">{{ editorLabels.eduFechas }}</label>
-              <div class="cv-preview__row">
-                <input class="cv-preview__input" type="text" [value]="edu.fechaInicio"
-                  (input)="updateEducacion(i, 'fechaInicio', $any($event.target).value)" />
-                <input class="cv-preview__input" type="text" [value]="edu.fechaFin"
-                  (input)="updateEducacion(i, 'fechaFin', $any($event.target).value)" />
-              </div>
-              <label class="cv-preview__label" [for]="'edu-n-' + i">{{ editorLabels.eduNota }}</label>
-              <input [id]="'edu-n-' + i" class="cv-preview__input" type="text" [value]="edu.nota"
-                (input)="updateEducacion(i, 'nota', $any($event.target).value)" />
+          <label class="cv-preview__visibility" for="show-edu">
+            <input id="show-edu" type="checkbox" class="cv-preview__checkbox"
+              [checked]="!sectionHidden('educaciones')"
+              (change)="toggleSection('educaciones', $any($event.target).checked)" />
+            <span>{{ editorLabels.toggleEducaciones }}</span>
+          </label>
+          @if (!sectionHidden('educaciones')) {
+            <p class="cv-preview__hint">{{ editorLabels.reorderHint }}</p>
+            <div class="cv-preview__sortable" cdkDropList (cdkDropListDropped)="dropEducacion($event)">
+              @for (edu of d.educaciones; track $index; let i = $index) {
+                <div class="cv-preview__subblock cv-preview__subblock--draggable" cdkDrag>
+                  <button type="button" class="cv-preview__drag-handle" cdkDragHandle
+                    [attr.aria-label]="editorLabels.dragHandle + ' ' + (i + 1)">
+                    <span aria-hidden="true">⠿</span>
+                  </button>
+                  <label class="cv-preview__label" [for]="'edu-l-' + i">{{ editorLabels.eduInstitucion }}</label>
+                  <input [id]="'edu-l-' + i" class="cv-preview__input" type="text" [value]="edu.lugar"
+                    (input)="updateEducacion(i, 'lugar', $any($event.target).value)" />
+                  <label class="cv-preview__label" [for]="'edu-t-' + i">{{ editorLabels.eduTitulo }}</label>
+                  <input [id]="'edu-t-' + i" class="cv-preview__input" type="text" [value]="edu.titulo"
+                    (input)="updateEducacion(i, 'titulo', $any($event.target).value)" />
+                  <label class="cv-preview__label" [for]="'edu-f-' + i">{{ editorLabels.eduFechas }}</label>
+                  <div class="cv-preview__row">
+                    <input class="cv-preview__input" type="text" [value]="edu.fechaInicio"
+                      (input)="updateEducacion(i, 'fechaInicio', $any($event.target).value)" />
+                    <input class="cv-preview__input" type="text" [value]="edu.fechaFin"
+                      (input)="updateEducacion(i, 'fechaFin', $any($event.target).value)" />
+                  </div>
+                  <label class="cv-preview__label" [for]="'edu-n-' + i">{{ editorLabels.eduNota }}</label>
+                  <input [id]="'edu-n-' + i" class="cv-preview__input" type="text" [value]="edu.nota"
+                    (input)="updateEducacion(i, 'nota', $any($event.target).value)" />
+                </div>
+              }
             </div>
           }
         </section>
 
         <section class="cv-preview__panel cv-preview__panel--ai">
           <h3 class="cv-preview__panel-title">{{ editorLabels.habilidades }}</h3>
-          @for (linea of d.habilidadesLineas; track $index; let i = $index) {
-            <label class="cv-preview__label" [for]="'skill-' + i">
-              @switch (i) {
-                @case (0) { {{ editorLabels.skillLineTools }} }
-                @case (1) { {{ editorLabels.skillLineProgramming }} }
-                @default { {{ editorLabels.skillLineLanguages }} }
-              }
-            </label>
-            <input [id]="'skill-' + i" class="cv-preview__input" type="text" [value]="linea"
-              (input)="updateHabilidadLine(i, $any($event.target).value)" />
+          <label class="cv-preview__visibility" for="show-skills">
+            <input id="show-skills" type="checkbox" class="cv-preview__checkbox"
+              [checked]="!sectionHidden('habilidades')"
+              (change)="toggleSection('habilidades', $any($event.target).checked)" />
+            <span>{{ editorLabels.toggleHabilidades }}</span>
+          </label>
+          @if (!sectionHidden('habilidades')) {
+            @for (linea of d.habilidadesLineas; track $index; let i = $index) {
+              <label class="cv-preview__label" [for]="'skill-' + i">
+                @switch (i) {
+                  @case (0) { {{ editorLabels.skillLineTools }} }
+                  @case (1) { {{ editorLabels.skillLineProgramming }} }
+                  @default { {{ editorLabels.skillLineLanguages }} }
+                }
+              </label>
+              <input [id]="'skill-' + i" class="cv-preview__input" type="text" [value]="linea"
+                (input)="updateHabilidadLine(i, $any($event.target).value)" />
+            }
+            <label class="cv-preview__label" for="refine-skills">{{ editorLabels.refineSkills }}</label>
+            <textarea id="refine-skills" class="cv-preview__textarea cv-preview__textarea--sm" rows="2"
+              [placeholder]="editorLabels.refineSkillsPlaceholder"
+              [value]="refineSkillsInstruction()"
+              (input)="refineSkillsInstruction.set($any($event.target).value)"></textarea>
+            <button type="button" class="cv-preview__ai-btn"
+              [disabled]="aiLoading() || !refineSkillsInstruction().trim()"
+              (click)="refineHabilidades()">{{ editorLabels.refineSkillsBtn }}</button>
           }
-          <label class="cv-preview__label" for="refine-skills">{{ editorLabels.refineSkills }}</label>
-          <textarea id="refine-skills" class="cv-preview__textarea cv-preview__textarea--sm" rows="2"
-            [placeholder]="editorLabels.refineSkillsPlaceholder"
-            [value]="refineSkillsInstruction()"
-            (input)="refineSkillsInstruction.set($any($event.target).value)"></textarea>
-          <button type="button" class="cv-preview__ai-btn"
-            [disabled]="aiLoading() || !refineSkillsInstruction().trim()"
-            (click)="refineHabilidades()">{{ editorLabels.refineSkillsBtn }}</button>
+        </section>
+
+        <section class="cv-preview__panel">
+          <h3 class="cv-preview__panel-title">{{ editorLabels.exportOptions }}</h3>
+          <label class="cv-preview__visibility" for="dark-pdf">
+            <input id="dark-pdf" type="checkbox" class="cv-preview__checkbox"
+              [checked]="darkPdf()"
+              (change)="toggleDarkPdf($any($event.target).checked)" />
+            <span>{{ editorLabels.darkPdf }}</span>
+          </label>
+          <p class="cv-preview__hint">{{ editorLabels.darkPdfHint }}</p>
         </section>
 
         <div class="cv-preview__footer">
@@ -180,18 +229,72 @@
           >
             @if (shareLoading()) { Generando enlace… } @else { Generar enlace }
           </button>
-          @if (shareLink(); as link) {
-            <div class="cv-preview__share" role="status">
-              <label class="cv-preview__label" for="share-link">Enlace (válido 7 días)</label>
-              <input id="share-link" class="cv-preview__share-input" type="url" readonly [value]="link" />
-              <div class="cv-preview__share-actions">
-                <button type="button" class="cv-preview__share-btn" (click)="copyShareLink()">
-                  {{ shareCopied() ? 'Copiado' : 'Copiar' }}
-                </button>
-                <a class="cv-preview__share-btn" [href]="link" target="_blank" rel="noopener">Abrir</a>
+
+          <div class="cv-preview__share">
+            <label class="cv-preview__label" for="share-expiry">{{ editorLabels.shareExpiry }}</label>
+            <select
+              id="share-expiry"
+              class="cv-preview__input"
+              (change)="setShareExpiry($any($event.target).value)"
+            >
+              @for (opt of expiryOptions; track opt.label) {
+                <option
+                  [value]="opt.value === null ? 'never' : opt.value"
+                  [selected]="shareExpiry() === opt.value"
+                >{{ opt.label }}</option>
+              }
+            </select>
+
+            @if (shareLink(); as link) {
+              <div class="cv-preview__share-result" role="status">
+                <label class="cv-preview__label" for="share-link">Enlace para compartir</label>
+                <input id="share-link" class="cv-preview__share-input" type="url" readonly [value]="link" />
+                <div class="cv-preview__share-actions">
+                  <button type="button" class="cv-preview__share-btn" (click)="copyShareLink(link)">
+                    {{ shareCopied() ? editorLabels.shareCopied : editorLabels.shareCopy }}
+                  </button>
+                  <a class="cv-preview__share-btn" [href]="link" target="_blank" rel="noopener">
+                    {{ editorLabels.shareOpen }}
+                  </a>
+                </div>
               </div>
+            }
+
+            <div class="cv-preview__share-list">
+              <p class="cv-preview__label">{{ editorLabels.shareLinks }}</p>
+              @if (shareLinksLoading()) {
+                <p class="cv-preview__hint">{{ editorLabels.shareLinksLoading }}</p>
+              } @else if (shareLinks().length === 0) {
+                <p class="cv-preview__hint">{{ editorLabels.shareNoLinks }}</p>
+              } @else {
+                @for (item of shareLinks(); track item.id) {
+                  <div class="cv-preview__share-row">
+                    <div class="cv-preview__share-meta">
+                      <span class="cv-preview__share-name">{{ item.fileName }}</span>
+                      <span class="cv-preview__hint">
+                        @if (item.expiresAt) {
+                          {{ editorLabels.shareExpiresOn }} {{ item.expiresAt.slice(0, 10) }}
+                        } @else {
+                          {{ editorLabels.shareExpiresNever }}
+                        }
+                      </span>
+                    </div>
+                    <div class="cv-preview__share-actions">
+                      <a class="cv-preview__share-btn" [href]="item.url" target="_blank" rel="noopener">
+                        {{ editorLabels.shareOpen }}
+                      </a>
+                      <button
+                        type="button"
+                        class="cv-preview__share-btn cv-preview__share-btn--danger"
+                        [disabled]="shareRevokingId() === item.id"
+                        (click)="revokeShareLink(item)"
+                      >{{ editorLabels.shareRevoke }}</button>
+                    </div>
+                  </div>
+                }
+              }
             </div>
-          }
+          </div>
         </div>
     </div>
   </div>

@@ -24,6 +24,8 @@ export interface GenerateCvWorkflowInput {
   oferta: string;
   language: CvLanguage;
   empresaSlugOverride?: string;
+  /** Modelo gratuito solicitado (gemini-helium, gemini-4-hydrogen o gemini-3.5-flash-lite). */
+  model?: string;
 }
 
 export interface GenerateCvWorkflowResult {
@@ -44,20 +46,21 @@ export interface GenerateCvWorkflowResult {
 export async function generateCvWorkflow(input: GenerateCvWorkflowInput): Promise<GenerateCvWorkflowResult> {
   'use workflow';
 
-  const { userId, oferta, language } = input;
+  const { userId, oferta, language, model } = input;
 
   await acquireLockStep(userId);
   try {
     const sources = await loadSourcesStep(userId);
-    const empresaSlug = input.empresaSlugOverride?.trim() || (await inferEmpresaSlugStep(oferta));
-    const sobreMi = await generateSobreMiStep(language, sources, oferta);
-    const habilidadesLineas = await generateHabilidadesStep(language, sources, oferta);
+    const empresaSlug = input.empresaSlugOverride?.trim() || (await inferEmpresaSlugStep(oferta, model));
+    const sobreMi = await generateSobreMiStep(language, sources, oferta, model);
+    const habilidadesLineas = await generateHabilidadesStep(language, sources, oferta, model);
     const draft = await localizeDraftStep(sources, {
       language,
       oferta,
       empresaSlug,
       sobreMi,
       habilidadesLineas,
+      model,
     });
     const html = await renderHtmlStep(draft);
     const pdf = await renderPdfStep(html);
@@ -99,15 +102,16 @@ async function loadSourcesStep(userId: string): Promise<GenerationSources> {
   return loadGenerationSources(getSupabaseAdmin(), userId);
 }
 
-async function inferEmpresaSlugStep(oferta: string): Promise<string> {
+async function inferEmpresaSlugStep(oferta: string, model?: string): Promise<string> {
   'use step';
-  return inferEmpresaSlug(getSupabaseAdmin(), oferta);
+  return inferEmpresaSlug(getSupabaseAdmin(), oferta, model);
 }
 
 async function generateSobreMiStep(
   language: CvLanguage,
   sources: GenerationSources,
   oferta: string,
+  model?: string,
 ): Promise<string> {
   'use step';
   return generateSobreMiWithRetry(
@@ -116,6 +120,7 @@ async function generateSobreMiStep(
     sources.perfil.sobre_mi_largo ?? '',
     sources.perfil.carrera ?? '',
     oferta,
+    model,
   );
 }
 
@@ -123,6 +128,7 @@ async function generateHabilidadesStep(
   language: CvLanguage,
   sources: GenerationSources,
   oferta: string,
+  model?: string,
 ): Promise<string[]> {
   'use step';
   return generateHabilidadesWithRetry(
@@ -130,6 +136,7 @@ async function generateHabilidadesStep(
     language,
     sources.perfil.habilidades_largo ?? '',
     oferta,
+    model,
   );
 }
 
@@ -141,6 +148,7 @@ async function localizeDraftStep(
     empresaSlug: string;
     sobreMi: string;
     habilidadesLineas: string[];
+    model?: string;
   },
 ): Promise<GeneratedCvDraft> {
   'use step';

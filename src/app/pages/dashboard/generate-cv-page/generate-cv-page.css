@@ -405,3 +405,46 @@
     border-color: #c6a269;
   }
 }
+
+
+
+.generate-cv-page__select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(196, 165, 116, 0.32);
+  border-radius: 0.75rem;
+  background: rgba(255, 252, 247, 0.85);
+  color: var(--dash-text, #2a2118);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.generate-cv-page__select:focus-visible {
+  outline: none;
+  border-color: var(--dash-accent, #8a6b3a);
+  box-shadow: 0 0 0 3px rgba(138, 107, 58, 0.18);
+}
+
+.generate-cv-page__hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--dash-muted, #5c4e3d);
+}
+
+@media (prefers-color-scheme: dark) {
+  .generate-cv-page__select {
+    border-color: rgba(216, 182, 125, 0.28);
+    background: rgba(22, 18, 13, 0.78);
+  }
+
+  .generate-cv-page__select:focus-visible {
+    background: rgba(36, 29, 21, 0.95);
+    box-shadow: 0 0 0 3px rgba(216, 182, 125, 0.22);
+  }
+
+  .generate-cv-page__hint {
+    color: var(--dash-muted, #b7a88f);
+  }
+}

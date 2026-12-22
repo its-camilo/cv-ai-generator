@@ -1,5 +1,13 @@
 export type CvLanguage = 'es' | 'en';
 
+export type CvSectionKey = 'experiencias' | 'educaciones' | 'habilidades';
+
+export type CvModelChoice =
+  | 'auto'
+  | 'gemini-helium'
+  | 'gemini-4-hydrogen'
+  | 'gemini-3.5-flash-lite';
+
 export interface CvExperienceItem {
   lugar: string;
   cargo: string;
@@ -55,6 +63,12 @@ export interface GeneratedCvDraft {
   habilidadesLineas: string[];
   sectionLabels: CvSectionLabels;
   pageTune: CvPageTune;
+  /** Secciones ocultas en la vista previa y en el PDF. */
+  hiddenSections?: CvSectionKey[];
+  /** Exportación con fondo oscuro y texto claro (tema oscuro para pantalla). */
+  darkMode?: boolean;
+  /** Id de la fila en cv_generations cuando el CV viene del historial. */
+  generationId?: string;
 }
 
 export type CvGenerationPhase =
@@ -66,5 +80,6 @@ export type CvGenerationPhase =
   | 'localizing'
   | 'tuning-layout'
   | 'validating'
+  | 'saving'
   | 'done'
   | 'error';

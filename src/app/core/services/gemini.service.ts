@@ -1,6 +1,9 @@
 import { inject, Injectable } from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import {
+  decide,
+  GeminiDecisionQuestion,
+  GeminiDecisionResult,
   GeminiGenerateContentOptions,
   GeminiGenerateResult,
   generateContent,
@@ -25,6 +28,14 @@ export class GeminiService {
     return generateContentDetailed(this.supabase, userPrompt, options);
   }
 
+  decide(
+    input: string | unknown[],
+    questions: Record<string, GeminiDecisionQuestion>,
+    options?: { model?: string; signal?: AbortSignal },
+  ): Promise<GeminiDecisionResult> {
+    return decide(this.supabase, input, questions, options);
+  }
+
   verifyConnection() {
     return verifyGeminiConnection(this.supabase);
   }
@@ -34,5 +45,6 @@ export class GeminiService {
 export const geminiApi = {
   generateContent,
   generateContentDetailed,
+  decide,
   verifyGeminiConnection,
 };

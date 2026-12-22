@@ -36,6 +36,15 @@ import {
 import { GeminiService } from './gemini.service';
 import { ProfileService } from './profile.service';
 import { CvDraftService } from './cv-draft.service';
+import { AiModelService } from './ai-model.service';
+import { CvHistoryService } from './cv-history.service';
+import {
+  buildDraftLanguageDecisionInput,
+  DRAFT_LANGUAGE_QUESTION,
+  draftAlreadyInLanguage,
+  parseDraftLanguageDecision,
+  type DraftLanguageDecision,
+} from '../utils/cv-language-decision';
 
 @Injectable({
   providedIn: 'root',
@@ -44,6 +53,8 @@ export class CvGenerationService {
   private readonly gemini = inject(GeminiService);
   private readonly profileService = inject(ProfileService);
   private readonly draftService = inject(CvDraftService);
+  private readonly aiModel = inject(AiModelService);
+  private readonly history = inject(CvHistoryService);
 
   async generateFromOferta(user: User, ofertaTexto: string, language: CvLanguage): Promise<GeneratedCvDraft> {
     this.draftService.clear();
@@ -110,6 +121,12 @@ export class CvGenerationService {
 
       this.draftService.setPhase('tuning-layout', 'Ajustando espaciado a 1 página exacta…');
       draft = { ...draft, pageTune: computePageTune(draft) };
+
+      this.draftService.setPhase('saving', 'Guardando el CV en tu historial…');
+      const generationId = await this.history.saveGeneratedDraft(user, draft);
+      if (generationId) {
+        draft = { ...draft, generationId };
+      }
 
       this.draftService.setDraft(draft);
       return draft;
@@ -277,6 +294,7 @@ export class CvGenerationService {
       const raw = await this.gemini.generateContent(user, {
         systemPrompt: system,
         temperature: Math.max(0.05, 0.15 - attempt * 0.02),
+        model: this.aiModel.requestModel(),
       });
       text = parseJsonField<string>(raw, 'sobreMi').trim();
 
@@ -304,6 +322,7 @@ export class CvGenerationService {
       const raw = await this.gemini.generateContent(user, {
         systemPrompt: system,
         temperature: Math.max(0.05, 0.15 - attempt * 0.02),
+        model: this.aiModel.requestModel(),
       });
       lines = parseJsonField<string[]>(raw, 'habilidades')
         .map((l) => l.trim())
@@ -327,12 +346,25 @@ export class CvGenerationService {
     const maxAttempts = 3;
     let current = draft;
 
+    this.draftService.setPhase(
+      'localizing',
+      `Detectando idioma del CV (${draft.language === 'es' ? 'español' : 'inglés'})…`,
+    );
+    const decision = await this.detectDraftLanguage(draft);
+    if (draftAlreadyInLanguage(draft, decision)) {
+      this.draftService.setPhase(
+        'localizing',
+        `Idioma confirmado (${draft.language === 'es' ? 'español' : 'inglés'}), sin cambios…`,
+      );
+      return draft;
+    }
+
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
       const issues = draftLanguageMismatch(current);
       this.draftService.setPhase(
         'localizing',
         attempt === 0 ?
-          `Verificando idioma del CV (${current.language === 'es' ? 'español' : 'inglés'})…`
+          `Ajustando idioma del CV (${current.language === 'es' ? 'español' : 'inglés'})…`
         : `Corrigiendo idioma (intento ${attempt + 1}/${maxAttempts})…`,
       );
 
@@ -353,6 +385,23 @@ export class CvGenerationService {
     return current;
   }
 
+  /**
+   * Gemini Decision 2 (free tier, 0 tokens de salida): detecta el idioma real del borrador.
+   * Ante error o baja confianza se sigue el flujo de localización de siempre.
+   */
+  private async detectDraftLanguage(draft: GeneratedCvDraft): Promise<DraftLanguageDecision | null> {
+    const input = buildDraftLanguageDecisionInput(draft);
+    if (!input.trim()) return null;
+
+    try {
+      const result = await this.gemini.decide(input, { language: DRAFT_LANGUAGE_QUESTION });
+      return parseDraftLanguageDecision(result.answers);
+    } catch (error) {
+      console.warn('[cv-generation] Gemini Decision 2 no disponible, se usa la localización normal:', error);
+      return null;
+    }
+  }
+
   private async localizeDraftContent(
     draft: GeneratedCvDraft,
     issues?: string[],
@@ -369,6 +418,7 @@ export class CvGenerationService {
     const raw = await this.gemini.generateContent(user, {
       systemPrompt: system,
       temperature: 0.1,
+      model: this.aiModel.requestModel(),
     });
     const localized = parseLocalizedCvContent(raw);
 
@@ -398,7 +448,11 @@ export class CvGenerationService {
 
   private async inferEmpresaSlug(oferta: string): Promise<string> {
     const { system, user } = empresaPrompt(oferta, 'es');
-    const raw = await this.gemini.generateContent(user, { systemPrompt: system, temperature: 0.1 });
+    const raw = await this.gemini.generateContent(user, {
+      systemPrompt: system,
+      temperature: 0.1,
+      model: this.aiModel.requestModel(),
+    });
     const empresa = parseJsonField<string>(raw, 'empresa');
     return slugifyEmpresa(empresa);
   }
@@ -419,6 +473,7 @@ export class CvGenerationService {
     const raw = await this.gemini.generateContent(user, {
       systemPrompt: system,
       temperature: Math.max(0.05, 0.25 - attempt * 0.03),
+      model: this.aiModel.requestModel(),
     });
     return parseJsonField<string>(raw, 'sobreMi').trim();
   }
@@ -438,6 +493,7 @@ export class CvGenerationService {
     const raw = await this.gemini.generateContent(user, {
       systemPrompt: system,
       temperature: Math.max(0.05, 0.2 - attempt * 0.025),
+      model: this.aiModel.requestModel(),
     });
     const lines = parseJsonField<string[]>(raw, 'habilidades');
     return lines.map((l) => l.trim()).filter(Boolean).slice(0, CV_LAYOUT.habilidades.exactLines);

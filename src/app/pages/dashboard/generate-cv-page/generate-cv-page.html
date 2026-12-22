@@ -32,6 +32,24 @@
         (input)="updateOferta($any($event.target).value)"
       ></textarea>
 
+      <label class="generate-cv-page__label" for="ai-model">Modelo de IA</label>
+      <select
+        id="ai-model"
+        class="generate-cv-page__select"
+        [disabled]="generating()"
+        (change)="setModel($any($event.target).value)"
+      >
+        @for (model of models; track model.value) {
+          <option [value]="model.value" [selected]="selectedModel() === model.value">
+            {{ model.label }}
+          </option>
+        }
+      </select>
+      <p class="generate-cv-page__hint">
+        Orden gratuito: Gemini 4 Helium → Gemini 4 Hydrogen → Gemini 3.5 Flash-Lite → OpenRouter.
+        Si un modelo falla o no tiene cuota, se intenta el siguiente.
+      </p>
+
       @if (errorMessage(); as err) {
         <div class="generate-cv-page__error" role="alert">{{ err }}</div>
       }

@@ -37,4 +37,17 @@ describe('cv-page-tune', () => {
     const tune = computePageTune(longDraft);
     expect(draftFitsPage(longDraft, tune)).toBe(true);
   });
+
+  it('keeps hidden sections out of the estimated height', () => {
+    const hiddenDraft: GeneratedCvDraft = {
+      ...draft,
+      hiddenSections: ['experiencias', 'educaciones', 'habilidades'],
+    };
+    const fullTune = computePageTune(draft);
+    const hiddenTune = computePageTune(hiddenDraft);
+    expect(estimateDraftHeightIn(hiddenDraft, hiddenTune)).toBeLessThan(
+      estimateDraftHeightIn(draft, fullTune),
+    );
+    expect(draftFitsPage(hiddenDraft, hiddenTune)).toBe(true);
+  });
 });

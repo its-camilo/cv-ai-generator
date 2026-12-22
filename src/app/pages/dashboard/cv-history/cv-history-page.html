@@ -1,0 +1,62 @@
+<div class="cv-history">
+  <header class="cv-history__header">
+    <a routerLink="/dashboard" class="cv-history__back">
+      <span aria-hidden="true">←</span>
+      Volver al dashboard
+    </a>
+    <p class="cv-history__eyebrow">Tu historial</p>
+    <h2 class="cv-history__heading">CVs generados</h2>
+    <p class="cv-history__subheading">
+      Abre, duplica o elimina los CVs que generaste. Se guardan solo en tu cuenta.
+    </p>
+  </header>
+
+  @if (error(); as error) {
+    <div class="cv-history__error" role="alert">{{ error }}</div>
+  }
+
+  @if (loading()) {
+    <p class="cv-history__status" role="status">Cargando historial…</p>
+  } @else if (items().length === 0) {
+    <p class="cv-history__empty">
+      Todavía no hay CVs guardados. Genera tu primer CV y aparecerá aquí.
+    </p>
+  } @else {
+    <ul class="cv-history__list">
+      @for (item of items(); track item.id) {
+        <li class="cv-history__item">
+          <div class="cv-history__meta">
+            <p class="cv-history__name">{{ item.pdfFileName }}</p>
+            <p class="cv-history__details">
+              {{ item.empresaSlug || 'Sin empresa' }} · {{ item.language === 'en' ? 'Inglés' : 'Español' }} ·
+              {{ item.createdAt | date: 'short' }}
+            </p>
+            @if (item.sobreMiPreview) {
+              <p class="cv-history__preview">{{ item.sobreMiPreview }}</p>
+            }
+          </div>
+          <div class="cv-history__actions">
+            <button
+              type="button"
+              class="cv-history__btn cv-history__btn--primary"
+              [disabled]="!item.draft || busyId() !== null"
+              (click)="openItem(item)"
+            >Abrir</button>
+            <button
+              type="button"
+              class="cv-history__btn"
+              [disabled]="!item.draft || busyId() !== null"
+              (click)="duplicateItem(item)"
+            >Duplicar</button>
+            <button
+              type="button"
+              class="cv-history__btn cv-history__btn--danger"
+              [disabled]="busyId() !== null"
+              (click)="deleteItem(item)"
+            >{{ busyId() === item.id ? 'Eliminando…' : 'Eliminar' }}</button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>

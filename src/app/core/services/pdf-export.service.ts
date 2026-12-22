@@ -1,18 +1,27 @@
 import { Injectable } from '@angular/core';
 import { CV_LAYOUT } from '../constants/cv-layout.constants';
 
+export interface PdfExportOptions {
+  /** PDF con fondo oscuro y texto claro (tema oscuro para pantalla). */
+  dark?: boolean;
+}
+
 @Injectable({
   providedIn: 'root',
 })
 export class PdfExportService {
-  async downloadElementAsPdf(element: HTMLElement, fileName: string): Promise<void> {
-    const pdf = await this.renderPdf(element);
+  async downloadElementAsPdf(
+    element: HTMLElement,
+    fileName: string,
+    options?: PdfExportOptions,
+  ): Promise<void> {
+    const pdf = await this.renderPdf(element, options);
     pdf.save(`${this.safeFileName(fileName)}.pdf`);
   }
 
   /** Genera el PDF como Blob (para subirlo a Storage y compartir un enlace). */
-  async elementToPdfBlob(element: HTMLElement): Promise<Blob> {
-    const pdf = await this.renderPdf(element);
+  async elementToPdfBlob(element: HTMLElement, options?: PdfExportOptions): Promise<Blob> {
+    const pdf = await this.renderPdf(element, options);
     return pdf.output('blob');
   }
 
@@ -20,7 +29,7 @@ export class PdfExportService {
     return fileName.replace(/\.pdf$/i, '').replace(/[^\w\-]+/g, '_') || 'CV';
   }
 
-  private async renderPdf(element: HTMLElement) {
+  private async renderPdf(element: HTMLElement, options?: PdfExportOptions) {
     const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
       import('html2canvas'),
       import('jspdf'),
@@ -30,7 +39,7 @@ export class PdfExportService {
       scale: 2,
       useCORS: true,
       logging: false,
-      backgroundColor: '#ffffff',
+      backgroundColor: options?.dark ? '#12100d' : '#ffffff',
     });
 
     const imgData = canvas.toDataURL('image/png');

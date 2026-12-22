@@ -11,18 +11,33 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import {
+  CdkDrag,
+  CdkDragDrop,
+  CdkDragHandle,
+  CdkDropList,
+  moveItemInArray,
+} from '@angular/cdk/drag-drop';
 import { CV_EDITOR_LABELS } from '../../../core/constants/cv-layout.constants';
-import type { GeneratedCvDraft } from '../../../core/models/cv.models';
+import type {
+  CvEducationItem,
+  CvExperienceItem,
+  CvSectionKey,
+  GeneratedCvDraft,
+} from '../../../core/models/cv.models';
 import { CvDraftService } from '../../../core/services/cv-draft.service';
 import { CvGenerationService } from '../../../core/services/cv-generation.service';
 import { PdfExportService } from '../../../core/services/pdf-export.service';
-import { CvShareService } from '../../../core/services/cv-share.service';
 import {
-  normalizeCvDraftSections,
-  validateCvDraftSections,
-} from '../../../core/utils/cv-validation';
+  CvShareService,
+  SHARE_EXPIRY_OPTIONS,
+  type CvShareLink,
+  type ShareExpiryDays,
+} from '../../../core/services/cv-share.service';
+import { normalizeCvDraftSections, validateHabilidadesLineas, validateSobreMi } from '../../../core/utils/cv-validation';
 import {
   computePageTune,
+  isCvSectionHidden,
   measurePageOverflow,
   refinePageTuneFromElement,
 } from '../../../core/utils/cv-page-tune';
@@ -30,10 +45,11 @@ import { createGlobantAiLeadE2eDraft } from '../../../core/testing/cv-e2e-fixtur
 import { CvDocument } from './cv-document/cv-document';
 
 const CV_PAGE_WIDTH_PX = 8.5 * 96;
+const SECTION_KEYS: readonly CvSectionKey[] = ['experiencias', 'educaciones', 'habilidades'];
 
 @Component({
   selector: 'app-cv-preview-page',
-  imports: [RouterLink, CvDocument],
+  imports: [RouterLink, CvDocument, CdkDrag, CdkDragHandle, CdkDropList],
   templateUrl: './cv-preview-page.html',
   styleUrl: './cv-preview-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,9 +74,15 @@ export class CvPreviewPage implements OnInit, AfterViewInit {
   readonly shareLoading = signal(false);
   readonly shareLink = signal<string | null>(null);
   readonly shareCopied = signal(false);
+  readonly shareExpiry = signal<ShareExpiryDays>(7);
+  readonly shareLinks = signal<CvShareLink[]>([]);
+  readonly shareLinksLoading = signal(false);
+  readonly shareRevokingId = signal<string | null>(null);
+  readonly darkPdf = signal(false);
   readonly refineSobreInstruction = signal('');
   readonly refineSkillsInstruction = signal('');
   readonly editorLabels = CV_EDITOR_LABELS;
+  readonly expiryOptions = SHARE_EXPIRY_OPTIONS;
 
   ngOnInit(): void {
     this.loadLayoutE2eFixtureIfRequested();
@@ -71,6 +93,10 @@ export class CvPreviewPage implements OnInit, AfterViewInit {
     }
     this.normalizeDraftIfNeeded();
     this.applyInitialPageTune();
+    this.darkPdf.set(this.draftService.draft()?.darkMode ?? false);
+    if (!this.isE2eLayoutRoute()) {
+      void this.loadShareLinks();
+    }
   }
 
   ngAfterViewInit(): void {
@@ -95,6 +121,11 @@ export class CvPreviewPage implements OnInit, AfterViewInit {
 
     observer.observe(wrap);
     this.destroyRef.onDestroy(() => observer.disconnect());
+  }
+
+  private isE2eLayoutRoute(): boolean {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('e2e') === 'layout';
   }
 
   private loadLayoutE2eFixtureIfRequested(): void {
@@ -172,6 +203,16 @@ export class CvPreviewPage implements OnInit, AfterViewInit {
     }));
   }
 
+  /** Aplica un cambio que afecta el layout y recalcula el ajuste de 1 página. */
+  private updateSectionsAndTune(updater: (current: GeneratedCvDraft) => GeneratedCvDraft): void {
+    this.draftService.updateDraft((current) => {
+      const next = updater(current);
+      return { ...next, pageTune: computePageTune(next) };
+    });
+    this.cdr.detectChanges();
+    void this.refinePageLayoutUntilStable();
+  }
+
   updateField<K extends keyof GeneratedCvDraft>(field: K, value: GeneratedCvDraft[K]): void {
     this.draftService.updateDraft((current) => ({ ...current, [field]: value }));
   }
@@ -203,10 +244,55 @@ export class CvPreviewPage implements OnInit, AfterViewInit {
     }));
   }
 
+  sectionHidden(section: CvSectionKey): boolean {
+    const current = this.draft();
+    return current ? isCvSectionHidden(current, section) : false;
+  }
+
+  toggleSection(section: CvSectionKey, visible: boolean): void {
+    this.updateSectionsAndTune((current) => {
+      const hidden = new Set(current.hiddenSections ?? []);
+      if (visible) hidden.delete(section);
+      else hidden.add(section);
+      return { ...current, hiddenSections: SECTION_KEYS.filter((key) => hidden.has(key)) };
+    });
+  }
+
+  dropExperiencia(event: CdkDragDrop<CvExperienceItem[]>): void {
+    if (event.previousIndex === event.currentIndex) return;
+    this.updateSectionsAndTune((current) => {
+      const experiencias = [...current.experiencias];
+      moveItemInArray(experiencias, event.previousIndex, event.currentIndex);
+      return { ...current, experiencias };
+    });
+  }
+
+  dropEducacion(event: CdkDragDrop<CvEducationItem[]>): void {
+    if (event.previousIndex === event.currentIndex) return;
+    this.updateSectionsAndTune((current) => {
+      const educaciones = [...current.educaciones];
+      moveItemInArray(educaciones, event.previousIndex, event.currentIndex);
+      return { ...current, educaciones };
+    });
+  }
+
+  toggleDarkPdf(checked: boolean): void {
+    this.darkPdf.set(checked);
+    this.draftService.updateDraft((current) => ({ ...current, darkMode: checked }));
+  }
+
+  setShareExpiry(raw: string): void {
+    this.shareExpiry.set(raw === 'never' ? null : raw === '30' ? 30 : 7);
+  }
+
   validationErrors(): string[] {
     const d = this.draft();
     if (!d) return [];
-    return validateCvDraftSections(d.sobreMi, d.habilidadesLineas).errors;
+    const errors = [...validateSobreMi(d.sobreMi).errors];
+    if (!this.sectionHidden('habilidades')) {
+      errors.push(...validateHabilidadesLineas(d.habilidadesLineas).errors);
+    }
+    return errors;
   }
 
   validationWarnings(): string[] {
@@ -236,7 +322,10 @@ export class CvPreviewPage implements OnInit, AfterViewInit {
     if (!d) return;
     this.downloadLoading.set(true);
     try {
-      await this.withExportElement((el) => this.pdfExport.downloadElementAsPdf(el, d.pdfFileName));
+      const dark = this.darkPdf();
+      await this.withExportElement((el) =>
+        this.pdfExport.downloadElementAsPdf(el, d.pdfFileName, { dark }),
+      );
     } finally {
       this.downloadLoading.set(false);
     }
@@ -250,23 +339,54 @@ export class CvPreviewPage implements OnInit, AfterViewInit {
     this.shareCopied.set(false);
     try {
       await this.withExportElement(async (el) => {
-        const blob = await this.pdfExport.elementToPdfBlob(el);
-        const link = await this.cvShare.uploadAndGetLink(
+        const blob = await this.pdfExport.elementToPdfBlob(el, { dark: this.darkPdf() });
+        const link = await this.cvShare.uploadAndCreateLink(
           blob,
           this.pdfExport.safeFileName(d.pdfFileName),
+          {
+            expiryDays: this.shareExpiry(),
+            generationId: d.generationId ?? null,
+          },
         );
-        this.shareLink.set(link);
+        this.shareLink.set(link.url);
+        this.shareLinks.update((links) => [link, ...links.filter((item) => item.id !== link.id)]);
       }, 'No se pudo generar el enlace. Intenta de nuevo.');
     } finally {
       this.shareLoading.set(false);
     }
   }
 
-  async copyShareLink(): Promise<void> {
-    const link = this.shareLink();
+  async copyShareLink(link: string): Promise<void> {
     if (!link || !navigator.clipboard) return;
     await navigator.clipboard.writeText(link);
     this.shareCopied.set(true);
+  }
+
+  async loadShareLinks(): Promise<void> {
+    this.shareLinksLoading.set(true);
+    try {
+      const links = await this.cvShare.listLinks(this.draft()?.generationId ?? null);
+      this.shareLinks.set(links);
+    } catch (error) {
+      console.warn('[cv-preview] No se pudieron cargar los enlaces:', error);
+      this.shareLinks.set([]);
+    } finally {
+      this.shareLinksLoading.set(false);
+    }
+  }
+
+  async revokeShareLink(link: CvShareLink): Promise<void> {
+    this.shareRevokingId.set(link.id);
+    this.aiError.set(null);
+    try {
+      await this.cvShare.revokeLink(link.id);
+      this.shareLinks.update((links) => links.filter((item) => item.id !== link.id));
+      if (this.shareLink() === link.url) this.shareLink.set(null);
+    } catch (error) {
+      this.aiError.set(error instanceof Error ? error.message : 'No se pudo revocar el enlace.');
+    } finally {
+      this.shareRevokingId.set(null);
+    }
   }
 
   /** Ajusta el layout, quita el escalado de vista previa y ejecuta la exportación. */

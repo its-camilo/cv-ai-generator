@@ -33,9 +33,15 @@ export function createMcpServerForUser(userId: string): McpServer {
           .string()
           .optional()
           .describe('Slug opcional para el nombre del archivo PDF (empresa).'),
+        model: z
+          .enum(['auto', 'gemini-helium', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite'])
+          .optional()
+          .describe(
+            'Modelo gratuito de Gemini. Por defecto auto: Gemini 4 Helium, luego Gemini 4 Hydrogen, luego Gemini 3.5 Flash-Lite y por último OpenRouter.',
+          ),
       },
     },
-    async ({ ofertaTexto, language, empresaSlugOverride }) => {
+    async ({ ofertaTexto, language, empresaSlugOverride, model }) => {
       try {
         const oferta = ofertaTexto.trim();
         if (!oferta) throw new Error('ofertaTexto es obligatorio (texto completo de la convocatoria).');
@@ -49,6 +55,7 @@ export function createMcpServerForUser(userId: string): McpServer {
             oferta,
             language: language ?? 'es',
             empresaSlugOverride,
+            model: model && model !== 'auto' ? model : undefined,
           },
         ]);
         const result = {

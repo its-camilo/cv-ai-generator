@@ -30,7 +30,7 @@ function loadEnv() {
 
 const env = loadEnv();
 const apiKey = env.GEMINI_API_KEY;
-const model = env.GEMINI_MODEL ?? 'gemini-3.5-flash-lite';
+const model = env.GEMINI_MODEL ?? 'gemini-helium';
 
 if (!apiKey || apiKey === 'TU_GEMINI_API_KEY') {
   console.error('GEMINI_API_KEY no configurada en .env');

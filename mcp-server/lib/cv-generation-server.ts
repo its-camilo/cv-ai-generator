@@ -24,7 +24,14 @@ import {
   validateHabilidadesLineas,
   validateSobreMi,
 } from '../../src/app/core/utils/cv-validation.js';
-import { generateContentWithRetry } from './gemini-server.js';
+import { decideWithRetry, generateContentWithRetry } from './gemini-server.js';
+import {
+  buildDraftLanguageDecisionInput,
+  DRAFT_LANGUAGE_QUESTION,
+  draftAlreadyInLanguage,
+  parseDraftLanguageDecision,
+  type DraftLanguageDecision,
+} from '../../src/app/core/utils/cv-language-decision.js';
 import type { EducacionMaestra, ExperienciaMaestra, PerfilMaestro } from '../../src/app/core/models/profile.models.js';
 import { loadEducaciones, loadExperiencias, loadOrCreateProfile } from './profile-server.js';
 
@@ -64,10 +71,11 @@ export async function buildLocalizedDraft(
     empresaSlug: string;
     sobreMi: string;
     habilidadesLineas: string[];
+    model?: string;
   },
 ): Promise<GeneratedCvDraft> {
   const { perfil, experiencias, educaciones } = sources;
-  const { language, oferta, empresaSlug, sobreMi, habilidadesLineas } = input;
+  const { language, oferta, empresaSlug, sobreMi, habilidadesLineas, model } = input;
 
   const initialSobreMi = validateSobreMi(sobreMi).valid ? sobreMi : fitSobreMiToLayout(sobreMi);
   const initialHabilidades = validateHabilidadesLineas(habilidadesLineas).valid
@@ -96,7 +104,7 @@ export async function buildLocalizedDraft(
     pageTune: { ...DEFAULT_CV_PAGE_TUNE },
   };
 
-  draft = await ensureDraftLanguage(supabase, draft);
+  draft = await ensureDraftLanguage(supabase, draft, model);
   const normalized = normalizeCvDraftSections(draft.sobreMi, draft.habilidadesLineas);
   draft = { ...draft, ...normalized, pageTune: computePageTune({ ...draft, ...normalized }) };
 
@@ -104,9 +112,13 @@ export async function buildLocalizedDraft(
 }
 
 /** Fase 2: infiere el slug de empresa (1 llamada a Gemini). */
-export async function inferEmpresaSlug(supabase: SupabaseClient, oferta: string): Promise<string> {
+export async function inferEmpresaSlug(
+  supabase: SupabaseClient,
+  oferta: string,
+  model?: string,
+): Promise<string> {
   const { system, user } = empresaPrompt(oferta, 'es');
-  const raw = await generateContentWithRetry(supabase, user, { systemPrompt: system, temperature: 0.1 });
+  const raw = await generateContentWithRetry(supabase, user, { systemPrompt: system, temperature: 0.1, model });
   const empresa = parseJsonField<string>(raw, 'empresa');
   return slugifyEmpresa(empresa);
 }
@@ -118,6 +130,7 @@ export async function generateSobreMiWithRetry(
   inventario: string,
   carrera: string,
   oferta: string,
+  model?: string,
 ): Promise<string> {
   let lastErrors: string[] = [];
   let previousAttempt = '';
@@ -127,7 +140,7 @@ export async function generateSobreMiWithRetry(
       validationErrors: attempt > 0 ? lastErrors : undefined,
       strictLevel: attempt,
       previousAttempt: attempt > 0 ? previousAttempt : undefined,
-    }, attempt);
+    }, attempt, model);
 
     const validation = validateSobreMi(sobreMi);
     if (validation.valid) return sobreMi;
@@ -150,6 +163,7 @@ export async function generateSobreMiWithRetry(
       previousAttempt: fitted,
     },
     CV_LAYOUT.validationMaxAttempts,
+    model,
   );
   return validateSobreMi(final).valid ? final : fitSobreMiToLayout(final);
 }
@@ -160,6 +174,7 @@ export async function generateHabilidadesWithRetry(
   language: CvLanguage,
   inventario: string,
   oferta: string,
+  model?: string,
 ): Promise<string[]> {
   let lastErrors: string[] = [];
   let previousAttempt: string[] = [];
@@ -169,7 +184,7 @@ export async function generateHabilidadesWithRetry(
       validationErrors: attempt > 0 ? lastErrors : undefined,
       strictLevel: attempt,
       previousAttempt: attempt > 0 ? previousAttempt : undefined,
-    }, attempt);
+    }, attempt, model);
 
     const validation = validateHabilidadesLineas(habilidadesLineas);
     if (validation.valid) return habilidadesLineas;
@@ -191,17 +206,27 @@ export async function generateHabilidadesWithRetry(
       previousAttempt: fitted,
     },
     CV_LAYOUT.validationMaxAttempts,
+    model,
   );
   return validateHabilidadesLineas(final).valid ? final : fitHabilidadesToLayout(final);
 }
 
-async function ensureDraftLanguage(supabase: SupabaseClient, draft: GeneratedCvDraft): Promise<GeneratedCvDraft> {
+async function ensureDraftLanguage(
+  supabase: SupabaseClient,
+  draft: GeneratedCvDraft,
+  model?: string,
+): Promise<GeneratedCvDraft> {
+  const decision = await detectDraftLanguage(supabase, draft);
+  if (draftAlreadyInLanguage(draft, decision)) {
+    return draft;
+  }
+
   const maxAttempts = 3;
   let current = draft;
 
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     const issues = draftLanguageMismatch(current);
-    const localized = await localizeDraftContent(supabase, current, issues.length ? issues : undefined);
+    const localized = await localizeDraftContent(supabase, current, issues.length ? issues : undefined, model);
     current = {
       ...current,
       carrera: localized.carrera,
@@ -217,10 +242,28 @@ async function ensureDraftLanguage(supabase: SupabaseClient, draft: GeneratedCvD
   return current;
 }
 
+/** Gemini Decision 2 (free tier, 0 tokens de salida): detecta el idioma real del borrador. */
+async function detectDraftLanguage(
+  supabase: SupabaseClient,
+  draft: GeneratedCvDraft,
+): Promise<DraftLanguageDecision | null> {
+  const input = buildDraftLanguageDecisionInput(draft);
+  if (!input.trim()) return null;
+
+  try {
+    const result = await decideWithRetry(supabase, input, { language: DRAFT_LANGUAGE_QUESTION });
+    return parseDraftLanguageDecision(result.answers);
+  } catch (error) {
+    console.warn('[mcp] Gemini Decision 2 no disponible, se usa la localización normal:', error);
+    return null;
+  }
+}
+
 async function localizeDraftContent(
   supabase: SupabaseClient,
   draft: GeneratedCvDraft,
   issues?: string[],
+  model?: string,
 ): Promise<LocalizedCvContent> {
   const content: LocalizedCvContent = {
     carrera: draft.carrera,
@@ -231,7 +274,7 @@ async function localizeDraftContent(
   };
 
   const { system, user } = localizeCvContentPrompt(draft.language, content, issues);
-  const raw = await generateContentWithRetry(supabase, user, { systemPrompt: system, temperature: 0.1 });
+  const raw = await generateContentWithRetry(supabase, user, { systemPrompt: system, temperature: 0.1, model });
   const localized = parseLocalizedCvContent(raw);
 
   return {
@@ -270,11 +313,13 @@ async function generateSobreMi(
     previousAttempt?: string;
   },
   attempt = 0,
+  model?: string,
 ): Promise<string> {
   const { system, user } = sobreMiPrompt(language, inventario, carrera, oferta, options);
   const raw = await generateContentWithRetry(supabase, user, {
     systemPrompt: system,
     temperature: Math.max(0.05, 0.25 - attempt * 0.03),
+    model,
   });
   return parseJsonField<string>(raw, 'sobreMi').trim();
 }
@@ -290,11 +335,13 @@ async function generateHabilidades(
     previousAttempt?: string[];
   },
   attempt = 0,
+  model?: string,
 ): Promise<string[]> {
   const { system, user } = habilidadesPrompt(language, inventario, oferta, options);
   const raw = await generateContentWithRetry(supabase, user, {
     systemPrompt: system,
     temperature: Math.max(0.05, 0.2 - attempt * 0.025),
+    model,
   });
   const lines = parseJsonField<string[]>(raw, 'habilidades');
   return lines.map((l) => l.trim()).filter(Boolean).slice(0, CV_LAYOUT.habilidades.exactLines);

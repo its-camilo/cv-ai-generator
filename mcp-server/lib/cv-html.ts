@@ -1,5 +1,5 @@
 import type { GeneratedCvDraft } from '../../src/app/core/models/cv.models.js';
-import { pageTuneStyleVars } from '../../src/app/core/utils/cv-page-tune.js';
+import { isCvSectionHidden, pageTuneStyleVars } from '../../src/app/core/utils/cv-page-tune.js';
 import { sanitizeEducationNota } from '../../src/app/core/utils/cv-validation.js';
 import { CV_DOCUMENT_CSS } from './cv-document-css.generated.js';
 
@@ -103,7 +103,7 @@ export function renderCvHtml(draft: GeneratedCvDraft): string {
   let sections = '';
   sections += `<section class="cv-doc__section cv-doc__section--first"><h2 class="cv-doc__section-title">${escapeHtml(draft.sectionLabels.sobreMi)}</h2><p class="cv-doc__sobre">${escapeHtml(draft.sobreMi)}</p></section>`;
 
-  if (draft.experiencias.length > 0) {
+  if (!isCvSectionHidden(draft, 'experiencias') && draft.experiencias.length > 0) {
     let blocks = '';
     for (const exp of draft.experiencias) {
       blocks += `<div class="cv-doc__block"><p class="cv-doc__block-head"><strong class="cv-doc__block-primary">${escapeHtml(exp.lugar)}</strong>`;
@@ -121,7 +121,7 @@ export function renderCvHtml(draft: GeneratedCvDraft): string {
     sections += `<section class="cv-doc__section"><h2 class="cv-doc__section-title">${escapeHtml(draft.sectionLabels.experiencia)}</h2>${blocks}</section>`;
   }
 
-  if (draft.educaciones.length > 0) {
+  if (!isCvSectionHidden(draft, 'educaciones') && draft.educaciones.length > 0) {
     let blocks = '';
     for (const edu of draft.educaciones) {
       const head = blockHeadline(edu.lugar, edu.titulo);
@@ -142,7 +142,7 @@ export function renderCvHtml(draft: GeneratedCvDraft): string {
     sections += `<section class="cv-doc__section"><h2 class="cv-doc__section-title">${escapeHtml(draft.sectionLabels.educacion)}</h2>${blocks}</section>`;
   }
 
-  if (draft.habilidadesLineas.length > 0) {
+  if (!isCvSectionHidden(draft, 'habilidades') && draft.habilidadesLineas.length > 0) {
     const lines = draft.habilidadesLineas
       .map((linea) => `<p class="cv-doc__skill-line">${escapeHtml(linea)}</p>`)
       .join('');
@@ -150,6 +150,7 @@ export function renderCvHtml(draft: GeneratedCvDraft): string {
   }
 
   const fillClass = draft.pageTune.fillPage ? ' cv-doc__sections--fill' : '';
+  const darkClass = draft.darkMode ? ' cv-doc--export-dark' : '';
 
   return `<!DOCTYPE html>
 <html lang="${draft.language}">
@@ -157,12 +158,12 @@ export function renderCvHtml(draft: GeneratedCvDraft): string {
   <meta charset="utf-8" />
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #fff; }
+    body { margin: 0; background: ${draft.darkMode ? '#12100d' : '#fff'}; }
     ${cvCss}
   </style>
 </head>
 <body>
-  <article class="cv-doc" style="${styleAttr}">
+  <article class="cv-doc${darkClass}" style="${styleAttr}">
     <div class="cv-doc__sheet">
       <div class="cv-doc__top-bar" aria-hidden="true"></div>
       <div class="cv-doc__content">

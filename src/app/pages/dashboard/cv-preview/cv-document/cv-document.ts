@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import type { GeneratedCvDraft } from '../../../../core/models/cv.models';
+import type { CvSectionKey, GeneratedCvDraft } from '../../../../core/models/cv.models';
 import { sanitizeEducationNota } from '../../../../core/utils/cv-validation';
-import { pageTuneStyleVars } from '../../../../core/utils/cv-page-tune';
+import { isCvSectionHidden, pageTuneStyleVars } from '../../../../core/utils/cv-page-tune';
 
 @Component({
   selector: 'app-cv-document',
@@ -14,6 +14,10 @@ export class CvDocument {
   readonly printRootId = input('cv-print-root');
 
   readonly pageTuneVars = computed(() => pageTuneStyleVars(this.draft().pageTune));
+
+  sectionHidden(section: CvSectionKey): boolean {
+    return isCvSectionHidden(this.draft(), section);
+  }
 
   formatFullName(draft: GeneratedCvDraft): string {
     return [draft.nombreLinea1, draft.nombreLinea2].filter(Boolean).join(' ').trim();

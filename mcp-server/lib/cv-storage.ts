@@ -35,6 +35,8 @@ export async function uploadCvPdf(
     empresa_slug: draft.empresaSlug,
     language: draft.language,
     sobre_mi_preview: draft.sobreMi.slice(0, 400),
+    oferta_texto: draft.ofertaTexto.slice(0, 12_000),
+    draft,
   });
 
   return { signedUrl: data.signedUrl, storagePath, downloadFileName: `${safe}.pdf` };

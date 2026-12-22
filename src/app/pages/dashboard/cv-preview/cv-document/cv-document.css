@@ -193,6 +193,23 @@
   overflow-wrap: anywhere;
 }
 
+/* Exportación opcional con fondo oscuro y texto claro (tema oscuro para pantalla). */
+.cv-doc--export-dark {
+  --cv-accent: #d8b67d;
+  --cv-text: #f2eadc;
+  --cv-muted: #b7a88f;
+  background: #12100d;
+  color: var(--cv-text);
+}
+
+@media print {
+  .cv-doc--export-dark {
+    background: #12100d;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
 @media print {
   .cv-doc {
     width: 8.5in;

@@ -5,6 +5,20 @@ export interface GenerateContentOptions {
   systemPrompt?: string;
   temperature?: number;
   maxOutputTokens?: number;
+  /** Modelo gratuito solicitado (p. ej. gemini-helium). */
+  model?: string;
+}
+
+export interface DecisionQuestion {
+  type: 'noul' | 'choice' | 'score';
+  instructions: string;
+  criteria?: Record<string, string> | string[];
+}
+
+export interface DecisionResult {
+  answers: Record<string, unknown>;
+  usage: Record<string, unknown> | null;
+  model?: string;
 }
 
 const GEMINI_FUNCTION = 'gemini-generate';
@@ -47,6 +61,7 @@ export async function generateContentWithRetry(
           systemPrompt: options?.systemPrompt?.trim() || undefined,
           temperature: options?.temperature ?? defaults.temperature,
           maxOutputTokens: options?.maxOutputTokens ?? defaults.maxOutputTokens,
+          model: options?.model,
         },
       },
     );
@@ -76,4 +91,46 @@ export async function generateContentWithRetry(
   }
 
   throw new Error(lastError);
+}
+
+/**
+ * Decisions API (Gemini Decision 2): preguntas cerradas con probabilidades calibradas
+ * y 0 tokens de salida. Devuelve las respuestas o lanza si el servidor falla.
+ */
+export async function decideWithRetry(
+  supabase: SupabaseClient,
+  input: string | unknown[],
+  questions: Record<string, DecisionQuestion>,
+  options?: { model?: string },
+): Promise<DecisionResult> {
+  const { data, error } = await supabase.functions.invoke<DecisionResult & { error?: string }>(
+    GEMINI_FUNCTION,
+    {
+      body: {
+        mode: 'decide',
+        input,
+        questions,
+        decisionModel: options?.model,
+      },
+    },
+  );
+
+  if (!error && data?.answers) {
+    return {
+      answers: data.answers,
+      usage: data.usage ?? null,
+      model: data.model,
+    };
+  }
+
+  let message = error?.message ?? data?.error ?? 'Error al invocar gemini-generate (decide)';
+  if (error?.context) {
+    try {
+      const payload = (await error.context.json()) as { error?: string };
+      if (payload.error) message = payload.error;
+    } catch {
+      // keep message
+    }
+  }
+  throw new Error(message);
 }
