@@ -339,30 +339,30 @@
 
 @media (prefers-color-scheme: dark) {
   .generate-cv-page__back {
-    border-color: rgba(216, 182, 125, 0.28);
+    border-color: rgba(184, 192, 204, 0.6);
     background: rgba(44, 49, 60, 0.55);
   }
 
   .generate-cv-page__back:hover {
     background: rgba(58, 64, 78, 0.85);
-    border-color: rgba(216, 182, 125, 0.55);
+    border-color: rgba(184, 192, 204, 0.6);
   }
 
   .generate-cv-page__panel {
     background: linear-gradient(
       145deg,
-      rgba(40, 33, 24, 0.78) 0%,
-      rgba(24, 20, 15, 0.58) 100%
+      rgba(40, 44, 54, 0.78) 0%,
+      rgba(26, 29, 36, 0.58) 100%
     );
-    border-color: rgba(216, 182, 125, 0.22);
+    border-color: rgba(184, 192, 204, 0.22);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.06),
       0 10px 32px rgba(0, 0, 0, 0.32);
   }
 
   .generate-cv-page__textarea {
-    border-color: rgba(216, 182, 125, 0.28);
-    background: rgba(22, 18, 13, 0.78);
+    border-color: rgba(184, 192, 204, 0.6);
+    background: rgba(22, 25, 32, 0.78);
   }
 
   .generate-cv-page__textarea::placeholder {
@@ -370,39 +370,39 @@
   }
 
   .generate-cv-page__textarea:hover {
-    border-color: rgba(216, 182, 125, 0.45);
+    border-color: rgba(184, 192, 204, 0.6);
   }
 
   .generate-cv-page__textarea:focus-visible {
     background: rgba(40, 44, 54, 0.95);
-    box-shadow: 0 0 0 3px rgba(216, 182, 125, 0.22);
+    box-shadow: 0 0 0 3px rgba(184, 192, 204, 0.6);
   }
 
   .generate-cv-page__lang-option {
-    border-color: rgba(216, 182, 125, 0.3);
+    border-color: rgba(184, 192, 204, 0.3);
     background: rgba(44, 49, 60, 0.6);
   }
 
   .generate-cv-page__lang-option:has(.generate-cv-page__lang-input:checked) {
-    border-color: rgba(216, 182, 125, 0.6);
-    background: rgba(216, 182, 125, 0.16);
+    border-color: rgba(184, 192, 204, 0.6);
+    background: rgba(184, 192, 204, 0.16);
   }
 
   .generate-cv-page__error {
-    border-color: rgba(240, 160, 142, 0.4);
-    background: rgba(240, 160, 142, 0.1);
-    color: #f0a08e;
+    border-color: rgba(244, 166, 184, 0.4);
+    background: rgba(244, 166, 184, 0.1);
+    color: #f4a6b8;
   }
 
   .generate-cv-page__submit {
-    border-color: rgba(216, 182, 125, 0.5);
-    background: var(--dash-accent, #d8b67d);
-    color: #1a140d;
+    border-color: rgba(184, 192, 204, 0.5);
+    background: var(--dash-accent, #b8c0cc);
+    color: #1a1d24;
   }
 
   .generate-cv-page__submit:hover:not(:disabled) {
-    background: #c6a269;
-    border-color: #c6a269;
+    background: #cdd4de;
+    border-color: #cdd4de;
   }
 }
 
@@ -435,13 +435,13 @@
 
 @media (prefers-color-scheme: dark) {
   .generate-cv-page__select {
-    border-color: rgba(216, 182, 125, 0.28);
-    background: rgba(22, 18, 13, 0.78);
+    border-color: rgba(184, 192, 204, 0.6);
+    background: rgba(22, 25, 32, 0.78);
   }
 
   .generate-cv-page__select:focus-visible {
     background: rgba(40, 44, 54, 0.95);
-    box-shadow: 0 0 0 3px rgba(216, 182, 125, 0.22);
+    box-shadow: 0 0 0 3px rgba(184, 192, 204, 0.6);
   }
 
   .generate-cv-page__hint {

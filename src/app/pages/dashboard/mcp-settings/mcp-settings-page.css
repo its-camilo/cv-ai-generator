@@ -168,7 +168,7 @@
 
 @media (prefers-color-scheme: dark) {
   .mcp-settings__back a {
-    color: var(--dash-accent, #d8b67d);
+    color: var(--dash-accent, #b8c0cc);
   }
 
   .mcp-settings__eyebrow,
@@ -182,55 +182,55 @@
   }
 
   .mcp-settings__panel {
-    background: rgba(34, 28, 20, 0.8);
-    border-color: rgba(216, 182, 125, 0.22);
+    background: rgba(34, 38, 48, 0.8);
+    border-color: rgba(184, 192, 204, 0.22);
   }
 
   .mcp-settings__panel--highlight {
-    border-color: var(--dash-accent, #d8b67d);
-    box-shadow: 0 0 0 1px rgba(216, 182, 125, 0.2);
+    border-color: var(--dash-accent, #b8c0cc);
+    box-shadow: 0 0 0 1px rgba(184, 192, 204, 0.2);
   }
 
   .mcp-settings__mono--key {
-    background: rgba(22, 18, 13, 0.8);
+    background: rgba(22, 25, 32, 0.8);
   }
 
   .mcp-settings__warning {
-    color: #f0b08e;
+    color: #f4b3c4;
   }
 
   .mcp-settings__input {
-    border-color: rgba(216, 182, 125, 0.3);
-    background: rgba(22, 18, 13, 0.78);
+    border-color: rgba(184, 192, 204, 0.6);
+    background: rgba(22, 25, 32, 0.78);
     color: var(--dash-text, #ebe7df);
   }
 
   .mcp-settings__btn {
-    border-color: rgba(216, 182, 125, 0.35);
+    border-color: rgba(184, 192, 204, 0.6);
     background: rgba(44, 49, 60, 0.7);
     color: var(--dash-text, #ebe7df);
   }
 
   .mcp-settings__btn--primary {
-    background: var(--dash-accent, #d8b67d);
-    border-color: var(--dash-accent, #d8b67d);
-    color: #1a140d;
+    background: var(--dash-accent, #b8c0cc);
+    border-color: var(--dash-accent, #b8c0cc);
+    color: #1a1d24;
   }
 
   .mcp-settings__btn--danger {
-    border-color: #f0a08e;
-    color: #f0a08e;
+    border-color: #f4a6b8;
+    color: #f4a6b8;
   }
 
   .mcp-settings__error {
-    color: #f0a08e;
+    color: #f4a6b8;
   }
 
   .mcp-settings__list-item {
-    border-top-color: rgba(216, 182, 125, 0.18);
+    border-top-color: rgba(184, 192, 204, 0.18);
   }
 
   .mcp-settings__code {
-    border: 1px solid rgba(216, 182, 125, 0.2);
+    border: 1px solid rgba(184, 192, 204, 0.2);
   }
 }

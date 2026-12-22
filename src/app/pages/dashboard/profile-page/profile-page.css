@@ -92,12 +92,12 @@
 
 @media (prefers-color-scheme: dark) {
   .profile-page__back {
-    border-color: rgba(216, 182, 125, 0.28);
+    border-color: rgba(184, 192, 204, 0.6);
     background: rgba(44, 49, 60, 0.55);
   }
 
   .profile-page__back:hover {
     background: rgba(58, 64, 78, 0.85);
-    border-color: rgba(216, 182, 125, 0.55);
+    border-color: rgba(184, 192, 204, 0.6);
   }
 }

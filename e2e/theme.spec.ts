@@ -13,7 +13,11 @@ test.describe('Modo oscuro adaptativo (Safari 27.3 / prefers-color-scheme)', () 
       const back = document.querySelector('.cv-preview__back') as HTMLElement;
       const input = document.querySelector('.cv-preview__input') as HTMLElement;
       const heading = document.querySelector('.cv-preview__heading') as HTMLElement;
+      const rootVars = getComputedStyle(document.documentElement);
       return {
+        accent: rootVars.getPropertyValue('--dash-accent').trim(),
+        champagne: rootVars.getPropertyValue('--champagne').trim(),
+        dashBorder: rootVars.getPropertyValue('--dash-border').trim(),
         rootColorScheme: root.colorScheme,
         bodyBackground: body.backgroundColor,
         bodyColor: body.color,
@@ -33,6 +37,10 @@ test.describe('Modo oscuro adaptativo (Safari 27.3 / prefers-color-scheme)', () 
     expect(theme.backColor).toBe('rgb(235, 231, 223)');
     expect(theme.headingColor).toBe('rgb(235, 231, 223)');
     expect(theme.inputColor).toBe('rgb(235, 231, 223)');
+    // Acento sobrio en pizarra: sin dorado, naranja ni marrón.
+    expect(theme.accent).toBe('#b8c0cc');
+    expect(theme.champagne).toBe('#8c96a6');
+    expect(theme.dashBorder).toBe('rgba(184, 192, 204, 0.32)');
   });
 
   test('en claro conserva la paleta original y el CV sigue claro', async ({ page }) => {
@@ -45,6 +53,7 @@ test.describe('Modo oscuro adaptativo (Safari 27.3 / prefers-color-scheme)', () 
       const doc = document.querySelector('.cv-doc') as HTMLElement;
       const back = document.querySelector('.cv-preview__back') as HTMLElement;
       return {
+        accent: getComputedStyle(document.documentElement).getPropertyValue('--dash-accent').trim(),
         bodyBackground: body.backgroundColor,
         bodyColor: body.color,
         cvColorScheme: getComputedStyle(doc).colorScheme,
@@ -56,5 +65,6 @@ test.describe('Modo oscuro adaptativo (Safari 27.3 / prefers-color-scheme)', () 
     expect(theme.bodyColor).toBe('rgb(42, 33, 24)');
     expect(theme.cvColorScheme).toBe('light only');
     expect(theme.backColor).toBe('rgb(42, 33, 24)');
+    expect(theme.accent).toBe('#8a6b3a');
   });
 });

@@ -191,45 +191,45 @@
 
 @media (prefers-color-scheme: dark) {
   .cv-history__back {
-    border-color: rgba(216, 182, 125, 0.28);
+    border-color: rgba(184, 192, 204, 0.6);
     background: rgba(44, 49, 60, 0.55);
   }
 
   .cv-history__back:hover {
     background: rgba(58, 64, 78, 0.85);
-    border-color: rgba(216, 182, 125, 0.55);
+    border-color: rgba(184, 192, 204, 0.6);
   }
 
   .cv-history__status,
   .cv-history__empty {
-    border-color: rgba(216, 182, 125, 0.22);
-    background: rgba(30, 24, 18, 0.62);
+    border-color: rgba(184, 192, 204, 0.22);
+    background: rgba(30, 33, 41, 0.62);
   }
 
   .cv-history__error {
-    border-color: rgba(240, 160, 142, 0.4);
-    background: rgba(240, 160, 142, 0.1);
-    color: #f0a08e;
+    border-color: rgba(244, 166, 184, 0.4);
+    background: rgba(244, 166, 184, 0.1);
+    color: #f4a6b8;
   }
 
   .cv-history__item {
-    border-color: rgba(216, 182, 125, 0.22);
-    background: linear-gradient(145deg, rgba(40, 33, 24, 0.78) 0%, rgba(24, 20, 15, 0.58) 100%);
+    border-color: rgba(184, 192, 204, 0.22);
+    background: linear-gradient(145deg, rgba(40, 44, 54, 0.78) 0%, rgba(26, 29, 36, 0.58) 100%);
   }
 
   .cv-history__btn {
-    border-color: rgba(216, 182, 125, 0.35);
+    border-color: rgba(184, 192, 204, 0.6);
     color: var(--dash-text, #ebe7df);
   }
 
   .cv-history__btn--primary {
-    background: var(--dash-accent, #d8b67d);
-    border-color: var(--dash-accent, #d8b67d);
-    color: #1a140d;
+    background: var(--dash-accent, #b8c0cc);
+    border-color: var(--dash-accent, #b8c0cc);
+    color: #1a1d24;
   }
 
   .cv-history__btn--danger {
-    color: #f0a08e;
-    border-color: rgba(240, 160, 142, 0.45);
+    color: #f4a6b8;
+    border-color: rgba(244, 166, 184, 0.45);
   }
 }
