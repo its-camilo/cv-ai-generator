@@ -12,7 +12,7 @@ const TOKEN_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
  * redirige a una URL firmada temporal del PDF (el bucket sigue siendo privado).
  */
 export default defineHandler(async (event) => {
-  const token = (event.context.params?.token ?? '').trim();
+  const token = (event.context.params?.['token'] ?? '').trim();
   if (!token || !TOKEN_PATTERN.test(token)) {
     return messageResponse('Enlace no válido.', 404);
   }
