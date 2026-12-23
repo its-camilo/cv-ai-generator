@@ -56,10 +56,12 @@ Ejemplo en Cursor / cliente MCP:
 | Tool | Entrada principal | Salida |
 |------|-------------------|--------|
 | `generate_cv` | `ofertaTexto` (texto **completo** de la oferta), opcional `language` (`es` \| `en`), `empresaSlugOverride` | Respuesta inmediata `{ runId, status, requestedAt }`; la generación corre en segundo plano |
-| `list_recent_cvs` | opcional `limit` (1–25) | Lista de CVs recientes con enlaces firmados |
+| `list_recent_cvs` | opcional `limit` (1–25) | Lista de CVs de los últimos 30 días con enlaces firmados |
 | `get_base_profile` | — | Perfil maestro, experiencia y educación |
 
 `generate_cv` es asíncrono: inicia un [Vercel Workflow](https://vercel.com/docs/workflows) (`mcp-server/workflows/generate-cv.ts`) cuyos pasos (perfil, empresa, sobre mí, habilidades, idioma, HTML, PDF, subida) se ejecutan cada uno con su propio presupuesto de duración. Para saber cuándo terminó, consulta `list_recent_cvs`: el CV listo aparece con `createdAt` posterior a `requestedAt` y trae su `downloadUrl`.
+
+El historial de CVs se conserva **30 días** desde `created_at`. Después se borran la fila del CV, su PDF en Storage y los enlaces para compartir asociados. La limpieza corre cuando el usuario abre el historial o llama a `list_recent_cvs`, y solo toca las filas de ese usuario. Los usuarios que no vuelven conservan sus datos vencidos hasta su próxima visita.
 
 Las generaciones se serializan **una por usuario**; si la IA está saturada, el servidor reintenta con backoff.
 

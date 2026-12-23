@@ -1,5 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { GeneratedCvDraft } from '../../src/app/core/models/cv.models.js';
+import {
+  filterWithinRetention,
+  retentionCutoff,
+  runRetentionCleanup,
+} from '../../src/app/core/utils/cv-retention.js';
 
 const CV_BUCKET = 'cvs';
 const LINK_TTL_SECONDS = 60 * 60 * 24 * 7;
@@ -57,16 +62,31 @@ export async function listRecentGenerations(
     sobreMiPreview: string | null;
   }>
 > {
+  // Limpieza oportunista de los CVs vencidos de este usuario; el filtro por fecha cubre cualquier fallo.
+  await runRetentionCleanup(supabase, userId);
+
   const { data, error } = await supabase
     .from('cv_generations')
     .select('id, pdf_file_name, empresa_slug, language, created_at, storage_path, sobre_mi_preview')
     .eq('user_id', userId)
+    .gte('created_at', retentionCutoff().toISOString())
     .order('created_at', { ascending: false })
     .limit(limit);
 
   if (error) throw error;
 
-  const rows = data ?? [];
+  type GenerationRow = {
+    id: string;
+    pdf_file_name: string;
+    empresa_slug: string | null;
+    language: string;
+    created_at: string;
+    storage_path: string;
+    sobre_mi_preview: string | null;
+  };
+  const rows = filterWithinRetention(
+    ((data ?? []) as GenerationRow[]).map((row) => ({ row, createdAt: row.created_at })),
+  ).map((entry) => entry.row);
   return Promise.all(
     rows.map(async (row) => {
       const { data: signed } = await supabase.storage

@@ -59,6 +59,14 @@
   color: var(--dash-muted);
 }
 
+.cv-history__retention {
+  margin: 0.75rem 0 0;
+  max-width: 46ch;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--dash-muted);
+}
+
 .cv-history__status,
 .cv-history__empty {
   margin: 0;

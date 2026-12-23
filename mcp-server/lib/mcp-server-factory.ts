@@ -88,7 +88,7 @@ export function createMcpServerForUser(userId: string): McpServer {
   server.registerTool(
     'list_recent_cvs',
     {
-      description: 'Lista los CVs generados recientemente para esta cuenta con enlaces de descarga firmados (7 días).',
+      description: 'Lista los CVs generados en los últimos 30 días para esta cuenta, con enlaces de descarga firmados (7 días). Los CVs más antiguos se eliminan.',
       inputSchema: {
         limit: z.number().int().min(1).max(25).optional().describe('Cantidad máxima (default 10).'),
       },

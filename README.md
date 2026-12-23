@@ -58,10 +58,12 @@ Example for Cursor / an MCP client:
 | Tool | Main input | Output |
 |------|------------|--------|
 | `generate_cv` | `ofertaTexto` (**full** job posting text), optional `language` (`es` \| `en`), `empresaSlugOverride` | Immediate response `{ runId, status, requestedAt }`; generation runs in the background |
-| `list_recent_cvs` | optional `limit` (1–25) | List of recent CVs with signed links |
+| `list_recent_cvs` | optional `limit` (1–25) | List of CVs from the last 30 days with signed links |
 | `get_base_profile` | none | Master profile, experience, and education |
 
 `generate_cv` is asynchronous: it starts a [Vercel Workflow](https://vercel.com/docs/workflows) (`mcp-server/workflows/generate-cv.ts`) whose steps (profile, company, about me, skills, language, HTML, PDF, upload) each run with their own duration budget. To find out when it finished, call `list_recent_cvs`: the finished CV appears with a `createdAt` later than `requestedAt` and includes its `downloadUrl`.
+
+CV history is kept for **30 days** from `created_at`. After that, the CV row, its PDF in Storage and any share links for it are deleted. Cleanup runs when a user opens the history page or calls `list_recent_cvs`, and it only touches that user's rows. Users who never come back keep their expired data until their next visit.
 
 Generations are serialized **one per user**; if the AI service is overloaded, the server retries with backoff.
 

@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { User } from '@supabase/supabase-js';
 import type { CvLanguage, GeneratedCvDraft } from '../models/cv.models';
+import { filterWithinRetention, retentionCutoff, runRetentionCleanup } from '../utils/cv-retention';
 import { formatSupabaseError } from '../utils/supabase-error';
 import { SupabaseService } from './supabase.service';
 
@@ -34,7 +35,8 @@ const CV_BUCKET = 'cvs';
   providedIn: 'root',
 })
 export class CvHistoryService {
-  private readonly supabase = inject(SupabaseService).getClient();
+  private readonly auth = inject(SupabaseService);
+  private readonly supabase = this.auth.getClient();
 
   /**
    * Guarda el borrador generado en el historial. No interrumpe la generación si falla
@@ -65,17 +67,25 @@ export class CvHistoryService {
     }
   }
 
+  /**
+   * Lista los CVs de los últimos 30 días. Antes de listar, borra los vencidos del propio usuario
+   * con su sesión (RLS). Si la limpieza falla, el filtro por fecha igualmente los oculta.
+   */
   async listRecent(limit = 20): Promise<CvHistoryItem[]> {
+    const user = await this.auth.waitForAuth();
+    if (user) await runRetentionCleanup(this.supabase, user.id);
+
     const { data, error } = await this.supabase
       .from('cv_generations')
       .select(
         'id, pdf_file_name, empresa_slug, language, oferta_texto, sobre_mi_preview, created_at, storage_path, draft',
       )
+      .gte('created_at', retentionCutoff().toISOString())
       .order('created_at', { ascending: false })
       .limit(Math.min(50, Math.max(1, limit)));
 
     if (error) throw new Error(formatSupabaseError(error));
-    return ((data ?? []) as CvHistoryRow[]).map((row) => ({
+    const items: CvHistoryItem[] = ((data ?? []) as CvHistoryRow[]).map((row) => ({
       id: row.id,
       pdfFileName: row.pdf_file_name,
       empresaSlug: row.empresa_slug,
@@ -86,6 +96,7 @@ export class CvHistoryService {
       storagePath: row.storage_path,
       draft: row.draft ?? null,
     }));
+    return filterWithinRetention(items);
   }
 
   /** Elimina una entrada del historial y, si tiene PDF en Storage, borra el objeto (best effort). */

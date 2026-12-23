@@ -6,6 +6,7 @@ import { CvDraftService } from '../../../core/services/cv-draft.service';
 import { CvHistoryItem, CvHistoryService } from '../../../core/services/cv-history.service';
 import { SupabaseService } from '../../../core/services/supabase.service';
 import { computePageTune } from '../../../core/utils/cv-page-tune';
+import { CV_RETENTION_DAYS } from '../../../core/utils/cv-retention';
 
 @Component({
   selector: 'app-cv-history-page',
@@ -20,6 +21,7 @@ export class CvHistoryPage implements OnInit {
   private readonly router = inject(Router);
   private readonly supabase = inject(SupabaseService);
 
+  readonly retentionDays = CV_RETENTION_DAYS;
   readonly items = signal<CvHistoryItem[]>([]);
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
