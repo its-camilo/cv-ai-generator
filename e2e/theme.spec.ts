@@ -8,12 +8,12 @@ const LIGHT = {
   themeColor: '#FFFFFF',
 };
 const DARK = {
-  bg: 'rgb(13, 17, 23)',
+  bg: 'rgb(0, 0, 0)',
   text: 'rgb(230, 237, 243)',
   accent: '#58a6ff',
   accentStrong: '#1f6feb',
   border: '#30363d',
-  themeColor: '#0D1117',
+  themeColor: '#000000',
 };
 
 async function readThemeColor(page: import('@playwright/test').Page, mode: 'light' | 'dark') {
@@ -91,5 +91,41 @@ test.describe('Modo oscuro adaptativo (Safari 27.3 / prefers-color-scheme)', () 
     expect(theme.backColor).toBe(LIGHT.text);
     expect(theme.accent).toBe(LIGHT.accent);
     expect(await readThemeColor(page, 'light')).toBe(LIGHT.themeColor);
+  });
+
+  test('en oscuro el login no tiene fondo animado ni degradado decorativo', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/login');
+    await page.waitForSelector('app-grainient canvas', { state: 'attached' });
+
+    const bg = await page.evaluate(() => ({
+      body: getComputedStyle(document.body).backgroundColor,
+      html: getComputedStyle(document.documentElement).backgroundColor,
+      vignette: getComputedStyle(document.querySelector('.login__vignette') as HTMLElement).display,
+      canvas: (document.querySelector('app-grainient canvas') as HTMLCanvasElement | null)?.style.display ?? null,
+    }));
+
+    expect(bg.body).toBe(DARK.bg);
+    expect(bg.html).toBe(DARK.bg);
+    expect(bg.vignette).toBe('none');
+    // El canvas del shader existe pero oculto: no se dibuja ningún frame animado.
+    expect(bg.canvas).toBe('none');
+    expect(await readThemeColor(page, 'dark')).toBe(DARK.themeColor);
+  });
+
+  test('en claro el login conserva el fondo animado y el degradado', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/login');
+    await page.waitForSelector('app-grainient canvas', { state: 'attached' });
+
+    const bg = await page.evaluate(() => ({
+      body: getComputedStyle(document.body).backgroundColor,
+      vignette: getComputedStyle(document.querySelector('.login__vignette') as HTMLElement).display,
+      canvas: (document.querySelector('app-grainient canvas') as HTMLCanvasElement | null)?.style.display ?? null,
+    }));
+
+    expect(bg.body).toBe(LIGHT.bg);
+    expect(bg.vignette).not.toBe('none');
+    expect(bg.canvas).toBe('block');
   });
 });

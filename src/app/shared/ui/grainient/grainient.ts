@@ -156,12 +156,13 @@ export class Grainient implements OnDestroy {
     const canvas = gl.canvas as HTMLCanvasElement;
     canvas.style.width = '100%';
     canvas.style.height = '100%';
-    canvas.style.display = 'block';
     container.appendChild(canvas);
 
     const darkQuery =
       typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-    const colorFor = (light: string, dark: string) => (darkQuery?.matches ? dark : light);
+    const isDark = () => darkQuery?.matches === true;
+    canvas.style.display = isDark() ? 'none' : 'block';
+    const colorFor = (light: string, dark: string) => (isDark() ? dark : light);
 
     const geometry = new Triangle(gl);
     const program = new Program(gl, {
@@ -207,11 +208,20 @@ export class Grainient implements OnDestroy {
       const uniform = program.uniforms[name] as { value: Float32Array };
       uniform.value = new Float32Array(hexToRgb(hex));
     };
+    // En oscuro no hay fondo animado: el canvas se oculta, se detiene el loop y el fondo
+    // queda en var(--dash-bg), que es #000000 puro.
     const onColorSchemeChange = () => {
+      if (isDark()) {
+        canvas.style.display = 'none';
+        tryStop();
+        return;
+      }
+      canvas.style.display = 'block';
       setUniformColor('uColor1', colorFor(this.color1(), this.darkColor1()));
       setUniformColor('uColor2', colorFor(this.color2(), this.darkColor2()));
       setUniformColor('uColor3', colorFor(this.color3(), this.darkColor3()));
       renderer.render({ scene: mesh });
+      tryStart();
     };
     darkQuery?.addEventListener('change', onColorSchemeChange);
 
@@ -242,7 +252,7 @@ export class Grainient implements OnDestroy {
     };
 
     const tryStart = () => {
-      if (isVisible && isPageVisible && raf === 0) raf = requestAnimationFrame(loop);
+      if (isVisible && isPageVisible && !isDark() && raf === 0) raf = requestAnimationFrame(loop);
     };
     const tryStop = () => {
       if (raf !== 0) {

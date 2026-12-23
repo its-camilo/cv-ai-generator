@@ -30,7 +30,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --dash-bg: #0d1117;
+    --dash-bg: #000000;
     --dash-surface: #161b22;
     --dash-surface-elevated: #21262d;
     --dash-glass: #161b22;

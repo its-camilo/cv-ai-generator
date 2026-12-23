@@ -23,6 +23,13 @@
   z-index: 1;
 }
 
+@media (prefers-color-scheme: dark) {
+  /* Modo oscuro: sin degradado decorativo; el fondo es #000000 sólido. */
+  .dashboard__vignette {
+    display: none;
+  }
+}
+
 .dashboard__topbar {
   position: sticky;
   top: 0;
