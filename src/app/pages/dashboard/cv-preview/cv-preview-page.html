@@ -24,6 +24,7 @@
     </section>
 
     <div class="cv-preview__forms" aria-label="Editor del CV">
+      <div class="cv-preview__fields">
       @if (validationWarnings().length > 0) {
         <div class="cv-preview__alert cv-preview__alert--warn" role="status">
           @for (err of validationWarnings(); track err) {
@@ -211,6 +212,7 @@
           </label>
           <p class="cv-preview__hint">{{ editorLabels.darkPdfHint }}</p>
         </section>
+      </div>
 
         <div class="cv-preview__footer">
           <button
