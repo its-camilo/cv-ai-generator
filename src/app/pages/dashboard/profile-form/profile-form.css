@@ -3,13 +3,13 @@
 }
 
 .profile-form {
-  --pf-text: #2a2118;
-  --pf-muted: #5c4e3d;
-  --pf-accent: #8a6b3a;
-  --pf-accent-soft: rgba(138, 107, 58, 0.12);
-  --pf-border: rgba(196, 165, 116, 0.32);
-  --pf-glass: rgba(255, 252, 247, 0.72);
-  --pf-error: #9b3b2e;
+  --pf-text: var(--dash-text);
+  --pf-muted: var(--dash-muted);
+  --pf-accent: var(--dash-accent);
+  --pf-accent-soft: color-mix(in srgb, var(--dash-accent) 12%, transparent);
+  --pf-border: var(--dash-border);
+  --pf-glass: color-mix(in srgb, var(--dash-glass) 72%, transparent);
+  --pf-error: var(--dash-error);
 
   display: flex;
   flex-direction: column;
@@ -36,14 +36,14 @@
   background: linear-gradient(
     145deg,
     var(--pf-glass) 0%,
-    rgba(245, 235, 220, 0.5) 100%
+    color-mix(in srgb, var(--dash-glass) 50%, transparent) 100%
   );
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid var(--pf-border);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    0 10px 32px rgba(138, 107, 58, 0.08);
+    inset 0 1px 0 color-mix(in srgb, var(--dash-glass) 75%, transparent),
+    0 10px 32px color-mix(in srgb, var(--dash-accent) 8%, transparent);
   animation: pf-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -71,7 +71,7 @@
   font-weight: 600;
   line-height: 1;
   color: var(--pf-accent);
-  opacity: 0.55;
+  opacity: 1;
 }
 
 .profile-form__section-title {
@@ -121,9 +121,9 @@
 .profile-form__textarea {
   width: 100%;
   padding: 0.75rem 0.9rem;
-  border: 1px solid var(--pf-border);
+  border: 1px solid var(--dash-control-border);
   border-radius: 0.55rem;
-  background: rgba(255, 252, 247, 0.85);
+  background: color-mix(in srgb, var(--dash-glass) 85%, transparent);
   color: var(--pf-text);
   font-family: inherit;
   font-size: 0.95rem;
@@ -136,20 +136,20 @@
 
 .profile-form__input::placeholder,
 .profile-form__textarea::placeholder {
-  color: rgba(92, 78, 61, 0.45);
+  color: var(--dash-muted);
 }
 
 .profile-form__input:hover,
 .profile-form__textarea:hover {
-  border-color: rgba(138, 107, 58, 0.45);
+  border-color: color-mix(in srgb, var(--dash-accent) 45%, transparent);
 }
 
 .profile-form__input:focus-visible,
 .profile-form__textarea:focus-visible {
   outline: none;
   border-color: var(--pf-accent);
-  box-shadow: 0 0 0 3px rgba(138, 107, 58, 0.18);
-  background: #fffdf9;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dash-accent) 18%, transparent);
+  background: var(--dash-surface-elevated);
 }
 
 .profile-form__textarea {
@@ -181,7 +181,7 @@
 }
 
 .profile-form__save--saved {
-  color: #4a7c59;
+  color: var(--dash-success);
 }
 
 .profile-form__save--error {
@@ -190,7 +190,7 @@
 
 .profile-form__add {
   padding: 0.55rem 1rem;
-  border: 1px dashed rgba(138, 107, 58, 0.45);
+  border: 1px dashed var(--dash-control-border);
   border-radius: 999px;
   background: transparent;
   color: var(--pf-accent);
@@ -206,7 +206,7 @@
 }
 
 .profile-form__add:hover {
-  background: var(--pf-accent-soft);
+  background: var(--dash-surface);
   border-color: var(--pf-accent);
 }
 
@@ -219,7 +219,7 @@
   margin: 0;
   padding: 1.25rem;
   border-radius: 0.65rem;
-  background: rgba(255, 252, 247, 0.5);
+  background: color-mix(in srgb, var(--dash-glass) 50%, transparent);
   font-size: 0.9rem;
   font-style: italic;
   color: var(--pf-muted);
@@ -232,8 +232,8 @@
   gap: 1rem;
   padding: 1.15rem;
   border-radius: 0.85rem;
-  background: rgba(255, 252, 247, 0.55);
-  border: 1px solid rgba(196, 165, 116, 0.22);
+  background: color-mix(in srgb, var(--dash-glass) 55%, transparent);
+  border: 1px solid var(--dash-border);
 }
 
 .profile-form__card-top {
@@ -252,8 +252,8 @@
 .profile-form__card--draggable.cdk-drag-preview {
   border-radius: 0.85rem;
   box-shadow:
-    0 18px 40px rgba(138, 107, 58, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 18px 40px color-mix(in srgb, var(--dash-accent) 18%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--dash-glass) 85%, transparent);
 }
 
 .profile-form__card--draggable.cdk-drag-animating {
@@ -266,8 +266,8 @@
 
 .profile-form__card--draggable.cdk-drag-placeholder {
   min-height: 6rem;
-  border: 1px dashed rgba(138, 107, 58, 0.35);
-  background: rgba(138, 107, 58, 0.06);
+  border: 1px dashed var(--dash-border);
+  background: color-mix(in srgb, var(--dash-accent) 6%, transparent);
   opacity: 0.85;
   transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
 }
@@ -279,9 +279,9 @@
   width: 2rem;
   height: 2rem;
   padding: 0;
-  border: 1px solid rgba(196, 165, 116, 0.35);
+  border: 1px solid var(--dash-control-border);
   border-radius: 0.45rem;
-  background: rgba(255, 252, 247, 0.75);
+  background: color-mix(in srgb, var(--dash-glass) 75%, transparent);
   cursor: grab;
   touch-action: none;
   transition:
@@ -290,8 +290,8 @@
 }
 
 .profile-form__drag-handle:hover {
-  border-color: rgba(138, 107, 58, 0.5);
-  background: rgba(255, 252, 247, 0.95);
+  border-color: color-mix(in srgb, var(--dash-accent) 50%, transparent);
+  background: color-mix(in srgb, var(--dash-glass) 95%, transparent);
 }
 
 .profile-form__drag-handle:focus-visible {
@@ -309,7 +309,7 @@
   height: 0.95rem;
   background:
     radial-gradient(circle, var(--pf-accent) 1.5px, transparent 1.6px) 0 0 / 0.65rem 0.32rem repeat;
-  opacity: 0.65;
+  opacity: 1;
 }
 
 .profile-form__save--section {
@@ -321,7 +321,7 @@
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--pf-accent);
-  opacity: 0.7;
+  opacity: 1;
 }
 
 .profile-form__remove {
@@ -340,7 +340,7 @@
 }
 
 .profile-form__remove:hover {
-  background: rgba(155, 59, 46, 0.08);
+  background: color-mix(in srgb, var(--dash-error) 8%, transparent);
 }
 
 .profile-form__remove:focus-visible {
@@ -355,23 +355,23 @@
   gap: 0.75rem;
   padding: 3rem;
   font-size: 0.92rem;
-  color: var(--pf-muted, #5c4e3d);
+  color: var(--pf-muted);
 }
 
 .profile-form__loading-dot {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--pf-accent, #8a6b3a);
+  background: var(--pf-accent);
   animation: pf-pulse 1.2s ease-in-out infinite;
 }
 
 .profile-form__error {
   padding: 1.25rem 1.5rem;
   border-radius: 0.75rem;
-  border: 1px solid rgba(155, 59, 46, 0.35);
-  background: rgba(155, 59, 46, 0.06);
-  color: #9b3b2e;
+  border: 1px solid color-mix(in srgb, var(--dash-error) 35%, transparent);
+  background: color-mix(in srgb, var(--dash-error) 6%, transparent);
+  color: var(--dash-error);
   font-size: 0.92rem;
 }
 
@@ -424,12 +424,12 @@
   .profile-form__section {
     background: linear-gradient(
       145deg,
-      rgba(255, 252, 247, 0.62) 0%,
-      rgba(245, 235, 220, 0.42) 100%
+      color-mix(in srgb, var(--dash-glass) 62%, transparent) 0%,
+      color-mix(in srgb, var(--dash-glass) 42%, transparent) 100%
     );
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.65),
-      0 8px 24px rgba(138, 107, 58, 0.05);
+      inset 0 1px 0 color-mix(in srgb, var(--dash-glass) 65%, transparent),
+      0 8px 24px color-mix(in srgb, var(--dash-accent) 5%, transparent);
   }
 }
 
@@ -450,107 +450,6 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .profile-form {
-    --pf-text: #ebe7df;
-    --pf-muted: #a6adb9;
-    --pf-accent: #b8c0cc;
-    --pf-accent-soft: rgba(184, 192, 204, 0.14);
-    --pf-border: rgba(184, 192, 204, 0.26);
-    --pf-glass: rgba(38, 42, 52, 0.72);
-    --pf-error: #f4a6b8;
-  }
 
-  .profile-form__section {
-    background: linear-gradient(
-      145deg,
-      var(--pf-glass) 0%,
-      rgba(26, 29, 36, 0.55) 100%
-    );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 10px 32px rgba(0, 0, 0, 0.32);
-  }
 
-  .profile-form__input,
-  .profile-form__textarea {
-    background: rgba(22, 25, 32, 0.78);
-  }
 
-  .profile-form__input::placeholder,
-  .profile-form__textarea::placeholder {
-    color: rgba(166, 173, 185, 0.55);
-  }
-
-  .profile-form__input:hover,
-  .profile-form__textarea:hover {
-    border-color: rgba(184, 192, 204, 0.6);
-  }
-
-  .profile-form__input:focus-visible,
-  .profile-form__textarea:focus-visible {
-    background: rgba(40, 44, 54, 0.95);
-    box-shadow: 0 0 0 3px rgba(184, 192, 204, 0.6);
-  }
-
-  .profile-form__save--saved {
-    color: #8fd3a3;
-  }
-
-  .profile-form__add {
-    border-color: rgba(184, 192, 204, 0.42);
-  }
-
-  .profile-form__empty {
-    background: rgba(30, 33, 41, 0.6);
-  }
-
-  .profile-form__card {
-    background: rgba(30, 33, 41, 0.62);
-    border-color: rgba(184, 192, 204, 0.18);
-  }
-
-  .profile-form__card--draggable.cdk-drag-preview {
-    box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-
-  .profile-form__card--draggable.cdk-drag-placeholder {
-    border-color: rgba(184, 192, 204, 0.3);
-    background: rgba(184, 192, 204, 0.08);
-  }
-
-  .profile-form__drag-handle {
-    border-color: rgba(184, 192, 204, 0.3);
-    background: rgba(40, 44, 54, 0.75);
-  }
-
-  .profile-form__drag-handle:hover {
-    border-color: rgba(184, 192, 204, 0.5);
-    background: rgba(48, 52, 63, 0.95);
-  }
-
-  .profile-form__remove:hover {
-    background: rgba(244, 166, 184, 0.12);
-  }
-
-  .profile-form__error {
-    border-color: rgba(244, 166, 184, 0.4);
-    background: rgba(244, 166, 184, 0.1);
-    color: #f4a6b8;
-  }
-}
-
-@media (prefers-color-scheme: dark) and (max-width: 1099px) {
-  .profile-form__section {
-    background: linear-gradient(
-      145deg,
-      rgba(38, 42, 52, 0.64) 0%,
-      rgba(26, 29, 36, 0.46) 100%
-    );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
-      0 8px 24px rgba(0, 0, 0, 0.28);
-  }
-}

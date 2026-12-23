@@ -39,7 +39,7 @@ export class PdfExportService {
       scale: 2,
       useCORS: true,
       logging: false,
-      backgroundColor: options?.dark ? '#12100d' : '#ffffff',
+      backgroundColor: options?.dark ? '#0d1117' : '#ffffff',
     });
 
     const imgData = canvas.toDataURL('image/png');

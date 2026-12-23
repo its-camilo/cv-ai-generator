@@ -13,9 +13,9 @@
   margin-bottom: 1.5rem;
   padding: 0.5rem 0.85rem 0.5rem 0.65rem;
   border-radius: 999px;
-  border: 1px solid rgba(138, 107, 58, 0.3);
-  background: rgba(255, 252, 247, 0.55);
-  color: var(--dash-text, #2a2118);
+  border: 1px solid var(--dash-control-border);
+  background: color-mix(in srgb, var(--dash-glass) 55%, transparent);
+  color: var(--dash-text);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -28,20 +28,20 @@
 }
 
 .generate-cv-page__back:hover {
-  background: rgba(255, 252, 247, 0.9);
-  border-color: rgba(138, 107, 58, 0.5);
+  background: color-mix(in srgb, var(--dash-glass) 90%, transparent);
+  border-color: color-mix(in srgb, var(--dash-accent) 50%, transparent);
   transform: translateX(-2px);
 }
 
 .generate-cv-page__back:focus-visible {
-  outline: 2px solid var(--dash-accent, #8a6b3a);
+  outline: 2px solid var(--dash-accent);
   outline-offset: 3px;
 }
 
 .generate-cv-page__back-arrow {
   font-size: 1rem;
   line-height: 1;
-  color: var(--dash-accent, #8a6b3a);
+  color: var(--dash-accent);
 }
 
 .generate-cv-page__eyebrow {
@@ -50,7 +50,7 @@
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--dash-accent, #8a6b3a);
+  color: var(--dash-accent);
 }
 
 .generate-cv-page__heading {
@@ -59,7 +59,7 @@
   font-size: clamp(2rem, 5vw, 2.75rem);
   font-weight: 400;
   line-height: 1.05;
-  color: var(--dash-text, #2a2118);
+  color: var(--dash-text);
 }
 
 .generate-cv-page__subheading {
@@ -67,7 +67,7 @@
   max-width: 46ch;
   font-size: clamp(0.92rem, 2.2vw, 1rem);
   line-height: 1.6;
-  color: var(--dash-muted, #5c4e3d);
+  color: var(--dash-muted);
 }
 
 .generate-cv-page__subheading--single,
@@ -83,15 +83,15 @@
   border-radius: 1.15rem;
   background: linear-gradient(
     145deg,
-    rgba(255, 252, 247, 0.75) 0%,
-    rgba(245, 235, 220, 0.55) 100%
+    color-mix(in srgb, var(--dash-glass) 75%, transparent) 0%,
+    color-mix(in srgb, var(--dash-glass) 55%, transparent) 100%
   );
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(196, 165, 116, 0.28);
+  border: 1px solid var(--dash-border);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    0 10px 32px rgba(138, 107, 58, 0.08);
+    inset 0 1px 0 color-mix(in srgb, var(--dash-glass) 75%, transparent),
+    0 10px 32px color-mix(in srgb, var(--dash-accent) 8%, transparent);
 }
 
 .generate-cv-page__panel-title {
@@ -99,14 +99,14 @@
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(1.35rem, 3vw, 1.65rem);
   font-weight: 600;
-  color: var(--dash-text, #2a2118);
+  color: var(--dash-text);
 }
 
 .generate-cv-page__panel-desc {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.5;
-  color: var(--dash-muted, #5c4e3d);
+  color: var(--dash-muted);
 }
 
 .generate-cv-page__label {
@@ -114,17 +114,17 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--dash-accent, #8a6b3a);
+  color: var(--dash-accent);
 }
 
 .generate-cv-page__textarea {
   width: 100%;
   min-height: clamp(12rem, 40vh, 16rem);
   padding: clamp(0.85rem, 2.5vw, 1rem) clamp(0.95rem, 2.5vw, 1.1rem);
-  border: 1px solid rgba(196, 165, 116, 0.32);
+  border: 1px solid var(--dash-control-border);
   border-radius: 0.75rem;
-  background: rgba(255, 252, 247, 0.85);
-  color: var(--dash-text, #2a2118);
+  background: color-mix(in srgb, var(--dash-glass) 85%, transparent);
+  color: var(--dash-text);
   font-family: inherit;
   font-size: 0.95rem;
   line-height: 1.55;
@@ -136,18 +136,18 @@
 }
 
 .generate-cv-page__textarea::placeholder {
-  color: rgba(92, 78, 61, 0.45);
+  color: var(--dash-muted);
 }
 
 .generate-cv-page__textarea:hover {
-  border-color: rgba(138, 107, 58, 0.45);
+  border-color: var(--dash-accent);
 }
 
 .generate-cv-page__textarea:focus-visible {
   outline: none;
-  border-color: var(--dash-accent, #8a6b3a);
-  box-shadow: 0 0 0 3px rgba(138, 107, 58, 0.18);
-  background: #fffdf9;
+  border-color: var(--dash-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dash-accent) 18%, transparent);
+  background: var(--dash-surface-elevated);
 }
 
 .generate-cv-page__toolbar {
@@ -174,9 +174,9 @@
   justify-content: center;
   min-height: 2.75rem;
   padding: 0 1.1rem;
-  border: 1px solid rgba(196, 165, 116, 0.35);
+  border: 1px solid var(--dash-control-border);
   border-radius: 999px;
-  background: rgba(255, 252, 247, 0.7);
+  background: color-mix(in srgb, var(--dash-glass) 70%, transparent);
   font-size: 0.85rem;
   font-weight: 600;
   line-height: 1;
@@ -200,12 +200,12 @@
 }
 
 .generate-cv-page__lang-option:has(.generate-cv-page__lang-input:checked) {
-  border-color: rgba(138, 107, 58, 0.55);
-  background: rgba(138, 107, 58, 0.1);
+  border-color: var(--dash-accent);
+  background: color-mix(in srgb, var(--dash-accent) 10%, transparent);
 }
 
 .generate-cv-page__lang-option:has(.generate-cv-page__lang-input:focus-visible) {
-  outline: 2px solid var(--dash-accent, #8a6b3a);
+  outline: 2px solid var(--dash-accent);
   outline-offset: 2px;
 }
 
@@ -217,9 +217,9 @@
 .generate-cv-page__error {
   padding: 0.85rem 1rem;
   border-radius: 0.65rem;
-  border: 1px solid rgba(155, 59, 46, 0.35);
-  background: rgba(155, 59, 46, 0.06);
-  color: #9b3b2e;
+  border: 1px solid color-mix(in srgb, var(--dash-error) 35%, transparent);
+  background: color-mix(in srgb, var(--dash-error) 6%, transparent);
+  color: var(--dash-error);
   font-size: 0.88rem;
   white-space: pre-wrap;
 }
@@ -230,14 +230,14 @@
   gap: 0.6rem;
   margin: 0.65rem 0 0;
   font-size: 0.88rem;
-  color: var(--dash-muted, #5c4e3d);
+  color: var(--dash-muted);
 }
 
 .generate-cv-page__status-dot {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: var(--dash-accent, #8a6b3a);
+  background: var(--dash-accent);
   animation: generate-cv-pulse 1.2s ease-in-out infinite;
 }
 
@@ -260,10 +260,10 @@
   justify-content: center;
   min-height: 2.75rem;
   padding: 0 1.5rem;
-  border: 1px solid rgba(138, 107, 58, 0.4);
+  border: 1px solid var(--dash-accent-strong);
   border-radius: 999px;
-  background: rgba(138, 107, 58, 0.92);
-  color: #fffdf9;
+  background: var(--dash-accent-strong);
+  color: var(--dash-on-accent);
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 600;
@@ -281,13 +281,13 @@
 }
 
 .generate-cv-page__submit:hover:not(:disabled) {
-  background: rgba(106, 82, 45, 0.95);
-  border-color: rgba(106, 82, 45, 0.6);
+  background: color-mix(in srgb, var(--dash-accent-strong) 88%, var(--dash-shadow));
+  border-color: color-mix(in srgb, var(--dash-accent-strong) 88%, var(--dash-shadow));
   transform: translateY(-1px);
 }
 
 .generate-cv-page__submit:focus-visible {
-  outline: 2px solid var(--dash-accent, #8a6b3a);
+  outline: 2px solid var(--dash-accent);
   outline-offset: 3px;
 }
 
@@ -337,84 +337,17 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .generate-cv-page__back {
-    border-color: rgba(184, 192, 204, 0.6);
-    background: rgba(44, 49, 60, 0.55);
-  }
 
-  .generate-cv-page__back:hover {
-    background: rgba(58, 64, 78, 0.85);
-    border-color: rgba(184, 192, 204, 0.6);
-  }
-
-  .generate-cv-page__panel {
-    background: linear-gradient(
-      145deg,
-      rgba(40, 44, 54, 0.78) 0%,
-      rgba(26, 29, 36, 0.58) 100%
-    );
-    border-color: rgba(184, 192, 204, 0.22);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 10px 32px rgba(0, 0, 0, 0.32);
-  }
-
-  .generate-cv-page__textarea {
-    border-color: rgba(184, 192, 204, 0.6);
-    background: rgba(22, 25, 32, 0.78);
-  }
-
-  .generate-cv-page__textarea::placeholder {
-    color: rgba(166, 173, 185, 0.55);
-  }
-
-  .generate-cv-page__textarea:hover {
-    border-color: rgba(184, 192, 204, 0.6);
-  }
-
-  .generate-cv-page__textarea:focus-visible {
-    background: rgba(40, 44, 54, 0.95);
-    box-shadow: 0 0 0 3px rgba(184, 192, 204, 0.6);
-  }
-
-  .generate-cv-page__lang-option {
-    border-color: rgba(184, 192, 204, 0.3);
-    background: rgba(44, 49, 60, 0.6);
-  }
-
-  .generate-cv-page__lang-option:has(.generate-cv-page__lang-input:checked) {
-    border-color: rgba(184, 192, 204, 0.6);
-    background: rgba(184, 192, 204, 0.16);
-  }
-
-  .generate-cv-page__error {
-    border-color: rgba(244, 166, 184, 0.4);
-    background: rgba(244, 166, 184, 0.1);
-    color: #f4a6b8;
-  }
-
-  .generate-cv-page__submit {
-    border-color: rgba(184, 192, 204, 0.5);
-    background: var(--dash-accent, #b8c0cc);
-    color: #1a1d24;
-  }
-
-  .generate-cv-page__submit:hover:not(:disabled) {
-    background: #cdd4de;
-    border-color: #cdd4de;
-  }
-}
 
 
 
 .generate-cv-page__select {
   width: 100%;
   padding: 0.85rem 1rem;
-  border: 1px solid rgba(196, 165, 116, 0.32);
+  border: 1px solid var(--dash-control-border);
   border-radius: 0.75rem;
-  background: rgba(255, 252, 247, 0.85);
-  color: var(--dash-text, #2a2118);
+  background: color-mix(in srgb, var(--dash-glass) 85%, transparent);
+  color: var(--dash-text);
   font-family: inherit;
   font-size: 0.95rem;
   line-height: 1.4;
@@ -422,29 +355,15 @@
 
 .generate-cv-page__select:focus-visible {
   outline: none;
-  border-color: var(--dash-accent, #8a6b3a);
-  box-shadow: 0 0 0 3px rgba(138, 107, 58, 0.18);
+  border-color: var(--dash-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dash-accent) 18%, transparent);
 }
 
 .generate-cv-page__hint {
   margin: 0;
   font-size: 0.78rem;
   line-height: 1.5;
-  color: var(--dash-muted, #5c4e3d);
+  color: var(--dash-muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  .generate-cv-page__select {
-    border-color: rgba(184, 192, 204, 0.6);
-    background: rgba(22, 25, 32, 0.78);
-  }
 
-  .generate-cv-page__select:focus-visible {
-    background: rgba(40, 44, 54, 0.95);
-    box-shadow: 0 0 0 3px rgba(184, 192, 204, 0.6);
-  }
-
-  .generate-cv-page__hint {
-    color: var(--dash-muted, #a6adb9);
-  }
-}

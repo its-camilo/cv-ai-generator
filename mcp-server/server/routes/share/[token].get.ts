@@ -71,9 +71,16 @@ function messageResponse(message: string, status: number): Response {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1117" />
   <title>CV AI Generator</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #ffffff; --text: #1f2328; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --text: #e6edf3; } }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  </style>
 </head>
-<body style="margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#faf7f2;color:#2a2118">
+<body>
   <main style="max-width:28rem;padding:2rem;text-align:center">
     <h1 style="font-size:1.4rem;margin:0 0 0.75rem">CV AI Generator</h1>
     <p style="margin:0;line-height:1.5">${escapeHtml(message)}</p>

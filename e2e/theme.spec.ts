@@ -1,7 +1,32 @@
 import { expect, test } from '@playwright/test';
 
+// Paleta «azul negro tipo GitHub» (ver src/styles.css).
+const LIGHT = {
+  bg: 'rgb(255, 255, 255)',
+  text: 'rgb(31, 35, 40)',
+  accent: '#0969da',
+  themeColor: '#FFFFFF',
+};
+const DARK = {
+  bg: 'rgb(13, 17, 23)',
+  text: 'rgb(230, 237, 243)',
+  accent: '#58a6ff',
+  accentStrong: '#1f6feb',
+  border: '#30363d',
+  themeColor: '#0D1117',
+};
+
+async function readThemeColor(page: import('@playwright/test').Page, mode: 'light' | 'dark') {
+  return page.evaluate((m) => {
+    const meta = document.querySelector(
+      `meta[name="theme-color"][media="(prefers-color-scheme: ${m})"]`,
+    ) as HTMLMetaElement | null;
+    return meta?.content ?? null;
+  }, mode);
+}
+
 test.describe('Modo oscuro adaptativo (Safari 27.3 / prefers-color-scheme)', () => {
-  test('en oscuro la interfaz usa la paleta oscura y el CV sigue en papel claro', async ({ page }) => {
+  test('en oscuro la interfaz usa la paleta azul negro y el CV sigue en papel claro', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/e2e/cv-layout?e2e=layout');
     await page.waitForSelector('.cv-doc');
@@ -13,11 +38,10 @@ test.describe('Modo oscuro adaptativo (Safari 27.3 / prefers-color-scheme)', () 
       const back = document.querySelector('.cv-preview__back') as HTMLElement;
       const input = document.querySelector('.cv-preview__input') as HTMLElement;
       const heading = document.querySelector('.cv-preview__heading') as HTMLElement;
-      const rootVars = getComputedStyle(document.documentElement);
       return {
-        accent: rootVars.getPropertyValue('--dash-accent').trim(),
-        champagne: rootVars.getPropertyValue('--champagne').trim(),
-        dashBorder: rootVars.getPropertyValue('--dash-border').trim(),
+        accent: root.getPropertyValue('--dash-accent').trim(),
+        accentStrong: root.getPropertyValue('--dash-accent-strong').trim(),
+        dashBorder: root.getPropertyValue('--dash-border').trim(),
         rootColorScheme: root.colorScheme,
         bodyBackground: body.backgroundColor,
         bodyColor: body.color,
@@ -30,20 +54,20 @@ test.describe('Modo oscuro adaptativo (Safari 27.3 / prefers-color-scheme)', () 
     });
 
     expect(theme.rootColorScheme).toContain('dark');
-    expect(theme.bodyBackground).toBe('rgb(26, 29, 36)');
-    expect(theme.bodyColor).toBe('rgb(235, 231, 223)');
+    expect(theme.bodyBackground).toBe(DARK.bg);
+    expect(theme.bodyColor).toBe(DARK.text);
     expect(theme.cvBackground).toBe('rgb(255, 255, 255)');
     expect(theme.cvColorScheme).toBe('light only');
-    expect(theme.backColor).toBe('rgb(235, 231, 223)');
-    expect(theme.headingColor).toBe('rgb(235, 231, 223)');
-    expect(theme.inputColor).toBe('rgb(235, 231, 223)');
-    // Acento sobrio en pizarra: sin dorado, naranja ni marrón.
-    expect(theme.accent).toBe('#b8c0cc');
-    expect(theme.champagne).toBe('#8c96a6');
-    expect(theme.dashBorder).toBe('rgba(184, 192, 204, 0.32)');
+    expect(theme.backColor).toBe(DARK.text);
+    expect(theme.headingColor).toBe(DARK.text);
+    expect(theme.inputColor).toBe(DARK.text);
+    expect(theme.accent).toBe(DARK.accent);
+    expect(theme.accentStrong).toBe(DARK.accentStrong);
+    expect(theme.dashBorder).toBe(DARK.border);
+    expect(await readThemeColor(page, 'dark')).toBe(DARK.themeColor);
   });
 
-  test('en claro conserva la paleta original y el CV sigue claro', async ({ page }) => {
+  test('en claro usa la paleta azul claro y el CV sigue claro', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/e2e/cv-layout?e2e=layout');
     await page.waitForSelector('.cv-doc');
@@ -61,10 +85,11 @@ test.describe('Modo oscuro adaptativo (Safari 27.3 / prefers-color-scheme)', () 
       };
     });
 
-    expect(theme.bodyBackground).toBe('rgb(250, 247, 242)');
-    expect(theme.bodyColor).toBe('rgb(42, 33, 24)');
+    expect(theme.bodyBackground).toBe(LIGHT.bg);
+    expect(theme.bodyColor).toBe(LIGHT.text);
     expect(theme.cvColorScheme).toBe('light only');
-    expect(theme.backColor).toBe('rgb(42, 33, 24)');
-    expect(theme.accent).toBe('#8a6b3a');
+    expect(theme.backColor).toBe(LIGHT.text);
+    expect(theme.accent).toBe(LIGHT.accent);
+    expect(await readThemeColor(page, 'light')).toBe(LIGHT.themeColor);
   });
 });

@@ -4,27 +4,47 @@
   box-sizing: border-box;
 }
 
+/*
+ * Paleta «azul negro tipo GitHub». Fuente única de color para la interfaz.
+ * Claro por defecto; oscuro con prefers-color-scheme (Safari 27.3+ Adaptive Dark Mode incluido).
+ * Las hojas de componente solo referencian estos tokens, nunca literales de color propios.
+ */
 :root {
   color-scheme: light dark;
-  --dash-bg: #faf7f2;
-  --dash-text: #2a2118;
-  --dash-muted: #5c4e3d;
-  --dash-accent: #8a6b3a;
-  --dash-border: rgba(138, 107, 58, 0.35);
-  --champagne: #c4a574;
-  --champagne-light: #f5e6c8;
+  --dash-bg: #ffffff;
+  --dash-surface: #f6f8fa;
+  --dash-surface-elevated: #ffffff;
+  --dash-glass: #ffffff;
+  --dash-text: #1f2328;
+  --dash-muted: #59636e;
+  --dash-accent: #0969da;
+  --dash-accent-strong: #0969da;
+  --dash-on-accent: #ffffff;
+  --dash-border: #d1d9e0;
+  --dash-control-border: #59636e;
+  --dash-success: #1a7f37;
+  --dash-error: #d1242f;
+  --dash-focus: #0969da;
+  --dash-shadow: #1f2328;
 }
 
-/* Modo oscuro nativo (Safari 27.3+ Adaptive Dark Mode respeta estas declaraciones). */
 @media (prefers-color-scheme: dark) {
   :root {
-    --dash-bg: #1a1d24;
-    --dash-text: #ebe7df;
-    --dash-muted: #a6adb9;
-    --dash-accent: #b8c0cc;
-    --dash-border: rgba(184, 192, 204, 0.32);
-    --champagne: #8c96a6;
-    --champagne-light: #2c3140;
+    --dash-bg: #0d1117;
+    --dash-surface: #161b22;
+    --dash-surface-elevated: #21262d;
+    --dash-glass: #161b22;
+    --dash-text: #e6edf3;
+    --dash-muted: #9198a1;
+    --dash-accent: #58a6ff;
+    --dash-accent-strong: #1f6feb;
+    --dash-on-accent: #ffffff;
+    --dash-border: #30363d;
+    --dash-control-border: #9198a1;
+    --dash-success: #3fb950;
+    --dash-error: #f85149;
+    --dash-focus: #58a6ff;
+    --dash-shadow: #010409;
   }
 }
 

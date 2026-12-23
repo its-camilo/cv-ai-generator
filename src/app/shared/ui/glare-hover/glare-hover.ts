@@ -12,7 +12,7 @@ export class GlareHover {
   readonly background = input('transparent');
   readonly borderRadius = input('0');
   readonly borderColor = input('transparent');
-  readonly glareColor = input('#f5e6c8');
+  readonly glareColor = input('#ffffff');
   readonly glareOpacity = input(0.55);
   readonly glareAngle = input(-35);
   readonly glareSize = input(280);

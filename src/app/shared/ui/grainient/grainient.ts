@@ -119,12 +119,12 @@ void main(){
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Grainient implements OnDestroy {
-  readonly color1 = input('#c4a574');
-  readonly color2 = input('#5c2430');
-  readonly color3 = input('#0c0b0a');
-  readonly darkColor1 = input('#2c3442');
-  readonly darkColor2 = input('#202632');
-  readonly darkColor3 = input('#12151b');
+  readonly color1 = input('#ffffff');
+  readonly color2 = input('#f6f8fa');
+  readonly color3 = input('#d1d9e0');
+  readonly darkColor1 = input('#161b22');
+  readonly darkColor2 = input('#21262d');
+  readonly darkColor3 = input('#0d1117');
   readonly timeSpeed = input(0.18);
   readonly grainAmount = input(0.14);
 

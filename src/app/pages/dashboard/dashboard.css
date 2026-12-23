@@ -4,11 +4,6 @@
 }
 
 .dashboard {
-  --dash-bg: #faf7f2;
-  --dash-text: #2a2118;
-  --dash-muted: #5c4e3d;
-  --dash-accent: #8a6b3a;
-
   position: relative;
   min-height: 100dvh;
   overflow-x: clip;
@@ -21,9 +16,9 @@
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 90% 75% at 25% 20%, rgba(255, 252, 245, 0.55) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 60% at 85% 80%, rgba(232, 213, 181, 0.35) 0%, transparent 70%),
-    linear-gradient(180deg, rgba(255, 252, 247, 0.2) 0%, rgba(245, 235, 220, 0.15) 100%);
+    radial-gradient(ellipse 90% 75% at 25% 20%, color-mix(in srgb, var(--dash-glass) 55%, transparent) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 60% at 85% 80%, color-mix(in srgb, var(--dash-glass) 35%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--dash-glass) 20%, transparent) 0%, color-mix(in srgb, var(--dash-glass) 15%, transparent) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -39,16 +34,16 @@
   padding: 0.9rem clamp(1rem, 4vw, 2rem);
   background: linear-gradient(
     135deg,
-    rgba(255, 252, 247, 0.72) 0%,
-    rgba(245, 235, 220, 0.55) 50%,
-    rgba(232, 213, 181, 0.45) 100%
+    color-mix(in srgb, var(--dash-glass) 72%, transparent) 0%,
+    color-mix(in srgb, var(--dash-glass) 55%, transparent) 50%,
+    color-mix(in srgb, var(--dash-glass) 45%, transparent) 100%
   );
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border-bottom: 1px solid rgba(196, 165, 116, 0.35);
+  border-bottom: 1px solid var(--dash-border);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 8px 28px rgba(138, 107, 58, 0.08);
+    inset 0 1px 0 color-mix(in srgb, var(--dash-glass) 65%, transparent),
+    0 8px 28px color-mix(in srgb, var(--dash-accent) 8%, transparent);
 }
 
 .dashboard__topbar-brand {
@@ -62,7 +57,7 @@
   height: 0.45rem;
   border-radius: 50%;
   background: var(--dash-accent);
-  box-shadow: 0 0 10px rgba(138, 107, 58, 0.45);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--dash-accent) 45%, transparent);
 }
 
 .dashboard__topbar-title {
@@ -94,9 +89,9 @@
 .dashboard__logout {
   justify-self: start;
   padding: 0.65rem 1.15rem;
-  border: 1px solid rgba(138, 107, 58, 0.35);
+  border: 1px solid var(--dash-control-border);
   border-radius: 999px;
-  background: rgba(255, 252, 247, 0.55);
+  background: color-mix(in srgb, var(--dash-glass) 55%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--dash-text);
@@ -113,8 +108,8 @@
 }
 
 .dashboard__logout:hover {
-  background: rgba(255, 252, 247, 0.85);
-  border-color: rgba(138, 107, 58, 0.55);
+  background: color-mix(in srgb, var(--dash-glass) 85%, transparent);
+  border-color: color-mix(in srgb, var(--dash-accent) 55%, transparent);
   transform: translateY(-1px);
 }
 
@@ -168,21 +163,21 @@
 @media (max-width: 1099px) {
   .dashboard__vignette {
     background:
-      radial-gradient(ellipse 130% 85% at 50% -8%, rgba(255, 252, 245, 0.62) 0%, transparent 58%),
-      radial-gradient(ellipse 95% 75% at 88% 92%, rgba(232, 213, 181, 0.32) 0%, transparent 62%),
-      radial-gradient(ellipse 75% 55% at 8% 55%, rgba(196, 165, 116, 0.14) 0%, transparent 58%),
-      linear-gradient(180deg, rgba(250, 247, 242, 0.18) 0%, rgba(245, 235, 220, 0.12) 100%);
+      radial-gradient(ellipse 130% 85% at 50% -8%, color-mix(in srgb, var(--dash-glass) 62%, transparent) 0%, transparent 58%),
+      radial-gradient(ellipse 95% 75% at 88% 92%, color-mix(in srgb, var(--dash-glass) 32%, transparent) 0%, transparent 62%),
+      radial-gradient(ellipse 75% 55% at 8% 55%, color-mix(in srgb, var(--dash-accent) 14%, transparent) 0%, transparent 58%),
+      linear-gradient(180deg, color-mix(in srgb, var(--dash-glass) 18%, transparent) 0%, color-mix(in srgb, var(--dash-glass) 12%, transparent) 100%);
   }
 
   .dashboard__topbar {
     background: linear-gradient(
       180deg,
-      rgba(255, 252, 247, 0.78) 0%,
-      rgba(255, 252, 247, 0.52) 100%
+      color-mix(in srgb, var(--dash-glass) 78%, transparent) 0%,
+      color-mix(in srgb, var(--dash-glass) 52%, transparent) 100%
     );
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      0 6px 20px rgba(138, 107, 58, 0.05);
+      inset 0 1px 0 color-mix(in srgb, var(--dash-glass) 55%, transparent),
+      0 6px 20px color-mix(in srgb, var(--dash-accent) 5%, transparent);
   }
 
   .dashboard__main {
@@ -220,66 +215,6 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .dashboard {
-    --dash-bg: #1a1d24;
-    --dash-text: #ebe7df;
-    --dash-muted: #a6adb9;
-    --dash-accent: #b8c0cc;
-  }
 
-  .dashboard__vignette {
-    background:
-      radial-gradient(ellipse 90% 75% at 25% 20%, rgba(220, 228, 240, 0.06) 0%, transparent 65%),
-      radial-gradient(ellipse 70% 60% at 85% 80%, rgba(150, 161, 177, 0.08) 0%, transparent 70%),
-      linear-gradient(180deg, rgba(26, 29, 36, 0.2) 0%, rgba(14, 16, 20, 0.25) 100%);
-  }
 
-  .dashboard__topbar {
-    background: linear-gradient(
-      135deg,
-      rgba(40, 44, 54, 0.82) 0%,
-      rgba(32, 36, 45, 0.7) 50%,
-      rgba(26, 29, 36, 0.62) 100%
-    );
-    border-bottom-color: rgba(184, 192, 204, 0.22);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 8px 28px rgba(0, 0, 0, 0.35);
-  }
 
-  .dashboard__logout {
-    border-color: rgba(184, 192, 204, 0.6);
-    background: rgba(44, 49, 60, 0.6);
-  }
-
-  .dashboard__logout:hover {
-    background: rgba(58, 64, 78, 0.85);
-    border-color: rgba(184, 192, 204, 0.6);
-  }
-
-  .dashboard__topbar-mark {
-    box-shadow: 0 0 10px rgba(184, 192, 204, 0.5);
-  }
-}
-
-@media (prefers-color-scheme: dark) and (max-width: 1099px) {
-  .dashboard__vignette {
-    background:
-      radial-gradient(ellipse 130% 85% at 50% -8%, rgba(220, 228, 240, 0.07) 0%, transparent 58%),
-      radial-gradient(ellipse 95% 75% at 88% 92%, rgba(150, 161, 177, 0.08) 0%, transparent 62%),
-      radial-gradient(ellipse 75% 55% at 8% 55%, rgba(140, 150, 166, 0.12) 0%, transparent 58%),
-      linear-gradient(180deg, rgba(26, 29, 36, 0.2) 0%, rgba(14, 16, 20, 0.22) 100%);
-  }
-
-  .dashboard__topbar {
-    background: linear-gradient(
-      180deg,
-      rgba(36, 40, 50, 0.85) 0%,
-      rgba(28, 32, 40, 0.7) 100%
-    );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
-      0 6px 20px rgba(0, 0, 0, 0.3);
-  }
-}

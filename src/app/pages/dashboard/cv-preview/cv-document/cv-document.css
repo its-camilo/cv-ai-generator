@@ -195,16 +195,16 @@
 
 /* Exportación opcional con fondo oscuro y texto claro (tema oscuro para pantalla). */
 .cv-doc--export-dark {
-  --cv-accent: #d8b67d;
-  --cv-text: #f2eadc;
-  --cv-muted: #b7a88f;
-  background: #12100d;
+  --cv-accent: #58a6ff;
+  --cv-text: #e6edf3;
+  --cv-muted: #9198a1;
+  background: #0d1117;
   color: var(--cv-text);
 }
 
 @media print {
   .cv-doc--export-dark {
-    background: #12100d;
+    background: #0d1117;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

@@ -158,7 +158,7 @@ export function renderCvHtml(draft: GeneratedCvDraft): string {
   <meta charset="utf-8" />
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: ${draft.darkMode ? '#12100d' : '#fff'}; }
+    body { margin: 0; background: ${draft.darkMode ? '#0d1117' : '#fff'}; }
     ${cvCss}
   </style>
 </head>
